@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Docencia · Helena Liz López</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+  /* CABECERA */
+  .doc-head{max-width:1080px;margin:auto;padding:64px 24px 24px}
+  .doc-head .eyebrow{margin-bottom:14px}
+  .doc-head h1{font-size:clamp(2.2rem,4.2vw,3rem);margin-bottom:12px}
+  .doc-head p{color:var(--muted);max-width:680px}
+  .doc-counts{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+  .doc-counts a{display:flex;align-items:baseline;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 20px;transition:border-color .2s,transform .2s}
+  .doc-counts a:hover{border-color:var(--accent);transform:translateY(-2px)}
+  .doc-counts b{font-family:Fraunces,serif;font-size:1.7rem;font-weight:600;color:var(--accent);line-height:1}
+  .doc-counts span{font-size:.9rem;color:var(--muted)}
+
+  /* SECCIONES */
+  .doc{max-width:1080px;margin:auto;padding:32px 24px 16px;scroll-margin-top:72px}
+  .doc h2{font-family:Fraunces,serif;font-weight:600;font-size:1.7rem;margin-bottom:6px}
+  .doc .sub{color:var(--muted);margin-bottom:22px;font-size:.95rem}
+
+  /* ASIGNATURAS */
+  .courses{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;list-style:none}
+  .course{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 22px 20px;display:flex;flex-direction:column;gap:10px;transition:border-color .2s,box-shadow .2s}
+  .course:hover{border-color:#cfe0de;box-shadow:0 10px 28px -18px rgba(29,92,99,.45)}
+  .course .top{display:flex;align-items:center;gap:12px}
+  .course .ic{flex:none;width:42px;height:42px;border-radius:12px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center}
+  .course .ic svg{width:22px;height:22px}
+  .course h3{font-family:Fraunces,serif;font-weight:600;font-size:1.12rem;line-height:1.3;color:var(--ink)}
+  .course .deg{font-size:.9rem;color:#34404b;line-height:1.5}
+  .course .deg li{list-style:none;padding-left:14px;position:relative}
+  .course .deg li::before{content:"";position:absolute;left:0;top:.62em;width:5px;height:5px;border-radius:50%;background:var(--gold)}
+  .course .info{font-size:.82rem;color:var(--muted)}
+  .years{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
+  .years span{font-size:.76rem;font-weight:600;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:3px 10px}
+  .years span.now{background:var(--gold);color:#fff}
+
+  /* SEMINARIOS Y TFG (lista agrupada por año, como en Publicaciones) */
+  .yl{list-style:none;border-bottom:1px solid var(--line)}
+  .yl li{display:grid;grid-template-columns:96px 1fr;gap:8px;padding:12px 0;color:#34404b}
+  .yl li.newyear{border-top:1px solid var(--line);padding-top:24px}
+  .yl li.lastofyear{padding-bottom:24px}
+  .yl li.sameyear .year{visibility:hidden}
+  .yl .year{font-family:Fraunces,serif;font-weight:600;color:var(--gold);font-size:1.05rem}
+  .yl .title{display:block;font-family:Fraunces,serif;font-weight:600;font-size:1.08rem;color:var(--ink);line-height:1.35;margin-bottom:4px}
+  .yl .who{display:block;font-size:.93rem}
+  .yl .where{display:block;font-size:.88rem;color:var(--muted);font-style:italic}
+  @media(max-width:640px){
+    .yl li{grid-template-columns:1fr;gap:4px}
+    .yl li.sameyear .year{display:none}
+  }
+</style>
+</head>
+<body>
+
+<nav><div class="nav-in">
+  <a class="brand" href="index.html">H. Liz López</a>
+  <div class="nav-right">
+    <div class="links">
+      <a href="index.html"><span class="es">Inicio</span><span class="en">Home</span></a>
+      <a href="publicaciones.html"><span class="es">Publicaciones</span><span class="en">Publications</span></a>
+      <a href="#">CV</a>
+      <a href="tesis.html"><span class="es">Tesis</span><span class="en">PhD Thesis</span></a>
+      <a class="on" href="docencia.html"><span class="es">Docencia</span><span class="en">Teaching</span></a>
+      <a href="#"><span class="es">Innovación docente</span><span class="en">Teaching innovation</span></a>
+    </div>
+    <div class="lang" role="group" aria-label="Idioma / Language">
+      <button type="button" data-set="es" class="on">ES</button>
+      <button type="button" data-set="en">EN</button>
+    </div>
+  </div>
+</div></nav>
+
+
+<header class="doc-head">
+  <div class="eyebrow"><span class="es">Docencia</span><span class="en">Teaching</span></div>
+  <h1><span class="es">Docencia</span><span class="en">Teaching</span></h1>
+  <p><span class="es">Profesora en el Departamento de Sistemas Informáticos de la E.T.S. de Ingeniería de Sistemas Informáticos (Universidad Politécnica de Madrid) desde el curso 2023-2024.</span><span class="en">Lecturer at the Department of Computer Systems, School of Computer Systems Engineering (Universidad Politécnica de Madrid), since the 2023-2024 academic year.</span></p>
+  <div class="doc-counts">
+    <a href="#grado"><b>5</b><span><span class="es">Asignaturas de grado</span><span class="en">Undergraduate courses</span></span></a>
+    <a href="#master"><b>3</b><span><span class="es">Asignaturas de máster</span><span class="en">Master's courses</span></span></a>
+    <a href="#tfg"><b>7</b><span><span class="es">TFG dirigidos</span><span class="en">Bachelor's theses supervised</span></span></a>
+  </div>
+</header>
+
+<!-- GRADO -->
+<section class="doc" id="grado">
+  <h2><span class="es">Asignaturas de grado</span><span class="en">Undergraduate courses</span></h2>
+  <p class="sub">E.T.S. de Ingeniería de Sistemas Informáticos · Universidad Politécnica de Madrid</p>
+  <ul class="courses">
+    <li class="course">
+      <div class="top"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></span>
+        <h3><span class="es">Bases de Datos Avanzadas</span><span class="en">Advanced Databases</span></h3></div>
+      <ul class="deg">
+        <li><span class="es">Grado en Sistemas de Información</span><span class="en">BSc in Information Systems</span></li>
+        <li><span class="es">Grado en Ingeniería del Software</span><span class="en">BSc in Software Engineering</span></li>
+        <li><span class="es">Doble Grado en Ingeniería del Software y Tecnologías para la Sociedad de la Información</span><span class="en">Double BSc in Software Engineering and Information Society Technologies</span></li>
+      </ul>
+      <div class="info"><span class="es">3.<sup>er</sup> curso · Teoría y prácticas</span><span class="en">3rd year · Lectures and labs</span></div>
+      <div class="years"><span>2023-24</span><span>2024-25</span><span>2025-26</span></div>
+    </li>
+    <li class="course">
+      <div class="top"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/><path d="M9 9v11"/><circle cx="6" cy="6.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="6.5" r=".5" fill="currentColor"/></svg></span>
+        <h3><span class="es">Construcción y Diseño de Interfaces Gráficas de Usuario</span><span class="en">Graphical User Interface Design and Construction</span></h3></div>
+      <ul class="deg">
+        <li><span class="es">Grado en Ingeniería del Software</span><span class="en">BSc in Software Engineering</span></li>
+        <li><span class="es">Doble Grado en Ingeniería del Software y Tecnologías para la Sociedad de la Información</span><span class="en">Double BSc in Software Engineering and Information Society Technologies</span></li>
+      </ul>
+      <div class="info"><span class="es">3.<sup>er</sup> curso · Prácticas</span><span class="en">3rd year · Labs</span></div>
+      <div class="years"><span>2023-24</span><span>2024-25</span></div>
+    </li>
+    <li class="course">
+      <div class="top"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14"/><path d="M15 6v14"/></svg></span>
+        <h3><span class="es">Sistemas de Información Geográfica</span><span class="en">Geographic Information Systems</span></h3></div>
+      <ul class="deg">
+        <li><span class="es">Grado en Sistemas de Información</span><span class="en">BSc in Information Systems</span></li>
+        <li><span class="es">Grado en Ingeniería del Software</span><span class="en">BSc in Software Engineering</span></li>
+        <li><span class="es">Grado en Ciencia de Datos e Inteligencia Artificial</span><span class="en">BSc in Data Science and Artificial Intelligence</span></li>
+      </ul>
+      <div class="info"><span class="es">3.<sup>er</sup> curso · Prácticas</span><span class="en">3rd year · Labs</span></div>
+      <div class="years"><span>2024-25</span><span>2025-26</span></div>
+    </li>
+    <li class="course">
+      <div class="top"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.2"/><circle cx="6" cy="17" r="2.2"/><circle cx="18" cy="17" r="2.2"/><path d="M11 7 7 15"/><path d="m13 7 4 8"/></svg></span>
+        <h3><span class="es">Estructura de Datos</span><span class="en">Data Structures</span></h3></div>
+      <ul class="deg">
+        <li><span class="es">Grado en Ingeniería de Computadores</span><span class="en">BSc in Computer Engineering</span></li>
+        <li><span class="es">Grado en Tecnologías para la Sociedad de la Información</span><span class="en">BSc in Information Society Technologies</span></li>
+      </ul>
+      <div class="info"><span class="es">1.<sup>er</sup> curso · Teoría y prácticas</span><span class="en">1st year · Lectures and labs</span></div>
+      <div class="years"><span>2024-25</span></div>
+    </li>
+    <li class="course">
+      <div class="top"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.3"/><path d="M16 14.2c2.9.4 5 2.8 5 5.8"/></svg></span>
+        <h3><span class="es">Computación Social y Personalización</span><span class="en">Social Computing and Personalisation</span></h3></div>
+      <ul class="deg">
+        <li><span class="es">Grado en Ciencia de Datos e Inteligencia Artificial</span><span class="en">BSc in Data Science and Artificial Intelligence</span></li>
+      </ul>
+      <div class="info"><span class="es">2.º curso · Teoría y prácticas</span><span class="en">2nd year · Lectures and labs</span></div>
+      <div class="years"><span>2024-25</span></div>
+    </li>
+  </ul>
+</section>
+
+<!-- MÁSTER -->
+<section class="doc" id="master">
+  <h2><span class="es">Asignaturas de máster</span><span class="en">Master's courses</span></h2>
+  <p class="sub"><span class="es">Máster de formación permanente en Deep Learning · Universidad Politécnica de Madrid</span><span class="en">Lifelong-learning Master's in Deep Learning · Universidad Politécnica de Madrid</span></p>
+  <ul class="courses">
+    <li class="course">
+      <div class="top"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg></span>
+        <h3>Deep Learning</h3></div>
+      <div class="info"><span class="es">Teoría y prácticas</span><span class="en">Lectures and labs</span></div>
+      <div class="years"><span>2023-24</span><span>2024-25</span><span>2025-26</span><span class="now">2026-27</span></div>
+    </li>
+    <li class="course">
+      <div class="top"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="19" cy="18" r="2"/><path d="m7 7 3.3 3.8M7 17l3.3-3.8M13.7 10.8 17 7M13.7 13.2 17 17"/></svg></span>
+        <h3><span class="es">Redes Neuronales Artificiales</span><span class="en">Artificial Neural Networks</span></h3></div>
+      <div class="info"><span class="es">Teoría y prácticas</span><span class="en">Lectures and labs</span></div>
+      <div class="years"><span>2023-24</span><span>2024-25</span><span>2025-26</span><span class="now">2026-27</span></div>
+    </li>
+    <li class="course">
+      <div class="top"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 9 12 4 2 9l10 5 10-5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/><path d="M22 9v6"/></svg></span>
+        <h3><span class="es">Trabajo Fin de Máster</span><span class="en">Master's Thesis</span></h3></div>
+      <div class="info"><span class="es">Tutorización de trabajos</span><span class="en">Thesis supervision</span></div>
+      <div class="years"><span>2023-24</span><span>2024-25</span><span>2025-26</span><span class="now">2026-27</span></div>
+    </li>
+  </ul>
+</section>
+
+<!-- SEMINARIOS -->
+<section class="doc" id="seminarios">
+  <h2><span class="es">Seminarios impartidos</span><span class="en">Invited seminars</span></h2>
+  <ol class="yl">
+    <li><span class="year">2023</span><div>
+      <span class="title">¿Qué es realmente el doctorado?</span>
+      <span class="where"><span class="es">Máster Universitario en Aprendizaje Automático y Datos Masivos · UPM</span><span class="en">MSc in Machine Learning and Big Data · UPM</span></span>
+    </div></li>
+    <li><span class="year">2023</span><div>
+      <span class="title">Algoritmos contra las llamas: las posibilidades de la IA en la gestión de incendios forestales</span>
+      <span class="where"><span class="es">Máster Universitario en Aprendizaje Automático y Datos Masivos y Programa de Doctorado en Ciencias y Tecnologías de la Computación para Smart Cities · UPM</span><span class="en">MSc in Machine Learning and Big Data and PhD Programme in Computer Science and Technologies for Smart Cities · UPM</span></span>
+    </div></li>
+    <li><span class="year">2019</span><div>
+      <span class="title">Inteligencia Artificial aplicada a la Medicina</span>
+      <span class="where"><span class="es">Dos sesiones para personal sanitario · Hospital Infantil Universitario Niño Jesús</span><span class="en">Two sessions for healthcare staff · Hospital Infantil Universitario Niño Jesús</span></span>
+    </div></li>
+  </ol>
+</section>
+
+<!-- TFG -->
+<section class="doc" id="tfg">
+  <h2><span class="es">Trabajos Fin de Grado dirigidos</span><span class="en">Supervised Bachelor's theses</span></h2>
+  <p class="sub">E.T.S. de Ingeniería de Sistemas Informáticos · Universidad Politécnica de Madrid</p>
+  <ol class="yl">
+    <li><span class="year">2025-26</span><div>
+      <span class="title">Desarrollo de una aplicación móvil inteligente para visualización y generación de grafos relacionales en juegos de rol</span>
+      <span class="who">Benjamín López Salcedo · <span class="es">codirigido con</span><span class="en">co-supervised with</span> Javier Huertas Tato</span>
+      <span class="where"><span class="es">Grado en Ingeniería del Software</span><span class="en">BSc in Software Engineering</span></span>
+    </div></li>
+    <li><span class="year">2025-26</span><div>
+      <span class="title">Deepfake Web Detector: web de detección de deepfakes en YouTube</span>
+      <span class="who">Sergio Prieto Abollado · <span class="es">codirigido con</span><span class="en">co-supervised with</span> Sergio Alejandro D'Antonio Maceiras</span>
+      <span class="where"><span class="es">Grado en Sistemas de Información</span><span class="en">BSc in Information Systems</span></span>
+    </div></li>
+    <li><span class="year">2025-26</span><div>
+      <span class="title">Adaptación regional de modelos fundacionales climáticos para la predicción del viento en la península ibérica</span>
+      <span class="who">Juan Tamarit Silva · <span class="es">codirigido con</span><span class="en">co-supervised with</span> Javier Huertas Tato</span>
+      <span class="where"><span class="es">Grado en Sistemas de Información</span><span class="en">BSc in Information Systems</span></span>
+    </div></li>
+    <li><span class="year">2024-25</span><div>
+      <span class="title">Desarrollo de una aplicación móvil para la automatización de notas en partidas de Dungeons &amp; Dragons</span>
+      <span class="who">Manuel Doblado Bueno · <span class="es">codirigido con</span><span class="en">co-supervised with</span> Javier Huertas Tato</span>
+      <span class="where"><span class="es">Grado en Ingeniería del Software</span><span class="en">BSc in Software Engineering</span></span>
+    </div></li>
+    <li><span class="year">2024-25</span><div>
+      <span class="title">Redes neuronales convolucionales para detectar imágenes sintéticas</span>
+      <span class="who">Evander Gila Reques · <span class="es">codirigido con</span><span class="en">co-supervised with</span> Áurea Anguera de Sojo Hernández</span>
+      <span class="where"><span class="es">Grado en Ingeniería del Software</span><span class="en">BSc in Software Engineering</span></span>
+    </div></li>
+    <li><span class="year">2021-22</span><div>
+      <span class="title">Aplicación de técnicas de Deep Learning para clasificación de radiografías COVID-19</span>
+      <span class="who">Rocío Hinojosa Merlo · <span class="es">codirigido con</span><span class="en">co-supervised with</span> David Camacho Fernández</span>
+      <span class="where"><span class="es">Grado en Tecnologías para la Sociedad de la Información</span><span class="en">BSc in Information Society Technologies</span></span>
+    </div></li>
+    <li><span class="year">2020-21</span><div>
+      <span class="title">Aplicación de técnicas de ensamble para segmentación de radiografías COVID-19</span>
+      <span class="who">Rocío Hinojosa Merlo · <span class="es">codirigido con</span><span class="en">co-supervised with</span> David Camacho Fernández</span>
+      <span class="where"><span class="es">Grado en Ingeniería del Software</span><span class="en">BSc in Software Engineering</span></span>
+    </div></li>
+  </ol>
+</section>
+
+<footer>© 2026 Helena Liz López · <span class="es">Hecho con GitHub Pages</span><span class="en">Built with GitHub Pages</span></footer>
+
+<script>
+  (function () {
+    var root = document.documentElement;
+    var buttons = document.querySelectorAll('.lang button');
+    function setLang(l) {
+      root.setAttribute('data-lang', l);
+      root.lang = l;
+      buttons.forEach(function (b) { b.classList.toggle('on', b.dataset.set === l); });
+      try { localStorage.setItem('lang', l); } catch (e) {}
+    }
+    var saved = null;
+    try { saved = localStorage.getItem('lang'); } catch (e) {}
+    setLang(saved || ((navigator.language || 'es').indexOf('es') === 0 ? 'es' : 'en'));
+    buttons.forEach(function (b) { b.addEventListener('click', function () { setLang(b.dataset.set); }); });
+  })();
+</script>
+
+<script>
+  /* Agrupa por año: el año aparece solo una vez y la línea separa años */
+  document.querySelectorAll('.yl').forEach(function (ol) {
+    var items = ol.querySelectorAll('li');
+    items.forEach(function (li, i) {
+      var y = li.querySelector('.year').textContent;
+      var prev = items[i - 1], next = items[i + 1];
+      li.classList.add(!prev || prev.querySelector('.year').textContent !== y ? 'newyear' : 'sameyear');
+      if (!next || next.querySelector('.year').textContent !== y) li.classList.add('lastofyear');
+    });
+  });
+</script>
+</body>
+</html>
