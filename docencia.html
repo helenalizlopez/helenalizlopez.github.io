@@ -24,21 +24,23 @@
   .doc h2{font-family:Fraunces,serif;font-weight:600;font-size:1.7rem;margin-bottom:6px}
   .doc .sub{color:var(--muted);margin-bottom:22px;font-size:.95rem}
 
-  /* ASIGNATURAS */
-  .courses{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;list-style:none}
-  .course{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 22px 20px;display:flex;flex-direction:column;gap:10px;transition:border-color .2s,box-shadow .2s}
-  .course:hover{border-color:#cfe0de;box-shadow:0 10px 28px -18px rgba(29,92,99,.45)}
-  .course .top{display:flex;align-items:center;gap:12px}
-  .course .ic{flex:none;width:42px;height:42px;border-radius:12px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center}
+  /* ASIGNATURAS: una debajo de otra */
+  .courses{list-style:none;border-bottom:1px solid var(--line)}
+  .course{display:grid;grid-template-columns:52px 1fr;column-gap:18px;row-gap:6px;padding:22px 0;border-top:1px solid var(--line)}
+  .course .top{display:contents}
+  .course .ic{grid-row:1 / span 5;width:44px;height:44px;border-radius:12px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center}
   .course .ic svg{width:22px;height:22px}
-  .course h3{font-family:Fraunces,serif;font-weight:600;font-size:1.12rem;line-height:1.3;color:var(--ink)}
-  .course .deg{font-size:.9rem;color:#34404b;line-height:1.5}
+  .course > *:not(.top){grid-column:2}
+  .course h3{grid-column:2;font-family:Fraunces,serif;font-weight:600;font-size:1.15rem;line-height:1.3;color:var(--ink)}
+  .course .deg{font-size:.93rem;color:#34404b;line-height:1.55}
   .course .deg li{list-style:none;padding-left:14px;position:relative}
   .course .deg li::before{content:"";position:absolute;left:0;top:.62em;width:5px;height:5px;border-radius:50%;background:var(--gold)}
-  .course .info{font-size:.82rem;color:var(--muted)}
-  .years{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
+  .course .school{font-size:.88rem;color:var(--muted);font-style:italic}
+  .course .info{font-size:.85rem;color:var(--muted)}
+  .years{display:flex;flex-wrap:wrap;gap:6px;padding-top:4px}
   .years span{font-size:.76rem;font-weight:600;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:3px 10px}
   .years span.now{background:var(--gold);color:#fff}
+  @media(max-width:640px){.course{grid-template-columns:1fr}.course .ic{grid-row:auto}.course > *:not(.top),.course h3{grid-column:1}}
 
   /* SEMINARIOS Y TFG (lista agrupada por año, como en Publicaciones) */
   .yl{list-style:none;border-bottom:1px solid var(--line)}
@@ -83,7 +85,7 @@
   <p><span class="es">Profesora en el Departamento de Sistemas Informáticos de la E.T.S. de Ingeniería de Sistemas Informáticos (Universidad Politécnica de Madrid) desde el curso 2023-2024.</span><span class="en">Lecturer at the Department of Computer Systems, School of Computer Systems Engineering (Universidad Politécnica de Madrid), since the 2023-2024 academic year.</span></p>
   <div class="doc-counts">
     <a href="#grado"><b>5</b><span><span class="es">Asignaturas de grado</span><span class="en">Undergraduate courses</span></span></a>
-    <a href="#master"><b>3</b><span><span class="es">Asignaturas de máster</span><span class="en">Master's courses</span></span></a>
+    <a href="#master"><b>2</b><span><span class="es">Asignaturas de máster</span><span class="en">Master's courses</span></span></a>
     <a href="#tfg"><b>7</b><span><span class="es">TFG dirigidos</span><span class="en">Bachelor's theses supervised</span></span></a>
     <a href="#tfm"><b>1</b><span><span class="es">TFM dirigido</span><span class="en">Master's thesis supervised</span></span></a>
   </div>
@@ -92,7 +94,6 @@
 <!-- GRADO -->
 <section class="doc" id="grado">
   <h2><span class="es">Asignaturas de grado</span><span class="en">Undergraduate courses</span></h2>
-  <p class="sub">E.T.S. de Ingeniería de Sistemas Informáticos · Universidad Politécnica de Madrid</p>
   <ul class="courses">
     <li class="course">
       <div class="top"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></span>
@@ -102,6 +103,7 @@
         <li><span class="es">Grado en Ingeniería del Software</span><span class="en">BSc in Software Engineering</span></li>
         <li><span class="es">Doble Grado en Ingeniería del Software y Tecnologías para la Sociedad de la Información</span><span class="en">Double BSc in Software Engineering and Information Society Technologies</span></li>
       </ul>
+      <div class="school"><span class="es">E.T.S. de Ingeniería de Sistemas Informáticos · Universidad Politécnica de Madrid</span><span class="en">School of Computer Systems Engineering · Universidad Politécnica de Madrid</span></div>
       <div class="info"><span class="es">3.<sup>er</sup> curso · Teoría y prácticas</span><span class="en">3rd year · Lectures and labs</span></div>
       <div class="years"><span>2023-24</span><span>2024-25</span><span>2025-26</span></div>
     </li>
@@ -112,6 +114,7 @@
         <li><span class="es">Grado en Ingeniería del Software</span><span class="en">BSc in Software Engineering</span></li>
         <li><span class="es">Doble Grado en Ingeniería del Software y Tecnologías para la Sociedad de la Información</span><span class="en">Double BSc in Software Engineering and Information Society Technologies</span></li>
       </ul>
+      <div class="school"><span class="es">E.T.S. de Ingeniería de Sistemas Informáticos · Universidad Politécnica de Madrid</span><span class="en">School of Computer Systems Engineering · Universidad Politécnica de Madrid</span></div>
       <div class="info"><span class="es">3.<sup>er</sup> curso · Prácticas</span><span class="en">3rd year · Labs</span></div>
       <div class="years"><span>2023-24</span><span>2024-25</span></div>
     </li>
@@ -123,6 +126,7 @@
         <li><span class="es">Grado en Ingeniería del Software</span><span class="en">BSc in Software Engineering</span></li>
         <li><span class="es">Grado en Ciencia de Datos e Inteligencia Artificial</span><span class="en">BSc in Data Science and Artificial Intelligence</span></li>
       </ul>
+      <div class="school"><span class="es">E.T.S. de Ingeniería de Sistemas Informáticos · Universidad Politécnica de Madrid</span><span class="en">School of Computer Systems Engineering · Universidad Politécnica de Madrid</span></div>
       <div class="info"><span class="es">3.<sup>er</sup> curso · Prácticas</span><span class="en">3rd year · Labs</span></div>
       <div class="years"><span>2024-25</span><span>2025-26</span></div>
     </li>
@@ -133,6 +137,7 @@
         <li><span class="es">Grado en Ingeniería de Computadores</span><span class="en">BSc in Computer Engineering</span></li>
         <li><span class="es">Grado en Tecnologías para la Sociedad de la Información</span><span class="en">BSc in Information Society Technologies</span></li>
       </ul>
+      <div class="school"><span class="es">E.T.S. de Ingeniería de Sistemas Informáticos · Universidad Politécnica de Madrid</span><span class="en">School of Computer Systems Engineering · Universidad Politécnica de Madrid</span></div>
       <div class="info"><span class="es">1.<sup>er</sup> curso · Teoría y prácticas</span><span class="en">1st year · Lectures and labs</span></div>
       <div class="years"><span>2024-25</span></div>
     </li>
@@ -142,6 +147,7 @@
       <ul class="deg">
         <li><span class="es">Grado en Ciencia de Datos e Inteligencia Artificial</span><span class="en">BSc in Data Science and Artificial Intelligence</span></li>
       </ul>
+      <div class="school"><span class="es">E.T.S. de Ingeniería de Sistemas Informáticos · Universidad Politécnica de Madrid</span><span class="en">School of Computer Systems Engineering · Universidad Politécnica de Madrid</span></div>
       <div class="info"><span class="es">2.º curso · Teoría y prácticas</span><span class="en">2nd year · Lectures and labs</span></div>
       <div class="years"><span>2024-25</span></div>
     </li>
@@ -156,19 +162,15 @@
     <li class="course">
       <div class="top"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg></span>
         <h3>Deep Learning</h3></div>
+      <div class="school"><span class="es">E.T.S. de Ingeniería de Sistemas Informáticos · Universidad Politécnica de Madrid</span><span class="en">School of Computer Systems Engineering · Universidad Politécnica de Madrid</span></div>
       <div class="info"><span class="es">Teoría y prácticas</span><span class="en">Lectures and labs</span></div>
       <div class="years"><span>2023-24</span><span>2024-25</span><span>2025-26</span><span class="now">2026-27</span></div>
     </li>
     <li class="course">
       <div class="top"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="19" cy="18" r="2"/><path d="m7 7 3.3 3.8M7 17l3.3-3.8M13.7 10.8 17 7M13.7 13.2 17 17"/></svg></span>
         <h3><span class="es">Redes Neuronales Artificiales</span><span class="en">Artificial Neural Networks</span></h3></div>
+      <div class="school"><span class="es">E.T.S. de Ingeniería de Sistemas Informáticos · Universidad Politécnica de Madrid</span><span class="en">School of Computer Systems Engineering · Universidad Politécnica de Madrid</span></div>
       <div class="info"><span class="es">Teoría y prácticas</span><span class="en">Lectures and labs</span></div>
-      <div class="years"><span>2023-24</span><span>2024-25</span><span>2025-26</span><span class="now">2026-27</span></div>
-    </li>
-    <li class="course">
-      <div class="top"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 9 12 4 2 9l10 5 10-5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/><path d="M22 9v6"/></svg></span>
-        <h3><span class="es">Trabajo Fin de Máster</span><span class="en">Master's Thesis</span></h3></div>
-      <div class="info"><span class="es">Tutorización de trabajos</span><span class="en">Thesis supervision</span></div>
       <div class="years"><span>2023-24</span><span>2024-25</span><span>2025-26</span><span class="now">2026-27</span></div>
     </li>
   </ul>
