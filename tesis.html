@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tesis doctoral · Helena Liz López</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+  /* CABECERA: TÍTULO, DIRECTORES, FECHA */
+  .thesis-head{max-width:1080px;margin:auto;padding:64px 24px 40px;border-bottom:1px solid var(--line)}
+  .thesis-head .eyebrow{margin-bottom:14px}
+  .thesis-head h1{font-size:clamp(1.8rem,3.4vw,2.5rem);line-height:1.25;max-width:900px;margin-bottom:28px}
+  .meta{display:flex;flex-wrap:wrap;gap:16px 48px}
+  .meta > div{border-left:2px solid var(--gold);padding-left:14px}
+  .meta .label{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:600}
+  .meta .value{font-size:1.02rem;color:var(--ink)}
+  .award-dd{display:flex;gap:8px;align-items:flex-start;line-height:1.35}
+  .award-dd small{font-size:.85rem;color:var(--muted)}
+  .award-dd svg{flex:none;width:22px;height:22px;fill:none;stroke:var(--gold);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+  /* CUERPO: RESUMEN + FICHA */
+  .thesis-body{max-width:1080px;margin:auto;padding:48px 24px;display:grid;grid-template-columns:1fr 320px;gap:48px;align-items:start}
+  .abstract h3,.related h3,.facts h3{font-family:Fraunces,serif;font-weight:600;font-size:1.6rem;margin-bottom:18px}
+  .abstract p{font-size:1.05rem;color:#34404b;text-align:justify;hyphens:auto}
+  .abstract p+p{margin-top:14px}
+  .abstract p.first::first-letter{float:left;font-family:Fraunces,serif;font-size:3.6rem;line-height:.9;padding:6px 10px 0 0;color:var(--accent)}
+  .keywords{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+  .keywords b{font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-right:6px;align-self:center}
+  .keywords span.kw{font-size:.85rem;border:1px solid var(--line);background:var(--card);padding:4px 12px;border-radius:999px}
+
+  .facts{position:sticky;top:88px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px}
+  .facts h3{font-size:1.25rem}
+  .facts dl{display:grid;gap:14px}
+  .facts dt{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:600}
+  .facts dd{font-size:.95rem;color:var(--ink)}
+  .badge{display:inline-block;margin-top:4px;font-size:.78rem;font-weight:600;color:var(--accent);background:var(--accent-soft);padding:3px 10px;border-radius:999px}
+  .actions{display:grid;gap:10px;margin-top:24px}
+  .btn{display:flex;align-items:center;justify-content:center;gap:8px;padding:11px 16px;border-radius:10px;font-size:.9rem;font-weight:600;border:1px solid var(--line);color:var(--ink);background:var(--card);transition:.2s;cursor:pointer}
+  .btn:hover{border-color:var(--accent);color:var(--accent)}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  .btn.primary:hover{background:#174b51;color:#fff}
+  .btn svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  details.cite{margin-top:4px}
+  details.cite summary{list-style:none}
+  details.cite summary::-webkit-details-marker{display:none}
+  details.cite pre{margin-top:10px;background:#f4f1ea;border-radius:10px;padding:14px;font-size:.74rem;line-height:1.5;white-space:pre-wrap;word-break:break-word;color:#34404b}
+
+  /* PUBLICACIONES DERIVADAS */
+  .related{max-width:1080px;margin:auto;padding:8px 24px 48px}
+  .related ol{list-style:none;counter-reset:r;border-top:1px solid var(--line)}
+  .related li{display:grid;grid-template-columns:52px 1fr;align-items:start;padding:18px 0;border-bottom:1px solid var(--line);font-size:.98rem;color:#34404b}
+  .related .tag{font-family:Fraunces,serif;color:var(--gold);font-weight:600;font-size:1.05rem}
+  .related .q{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:.8rem;color:var(--muted)}
+  .related .q1{background:var(--accent);color:#fff;font-weight:600;font-size:.72rem;padding:2px 8px;border-radius:6px}
+  .related li em{color:var(--ink)}
+  .related h4{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:600;margin:28px 0 6px}
+  .related h3 + h4{margin-top:0}
+
+  @media(max-width:860px){
+    .thesis-body{grid-template-columns:1fr}
+    .facts{position:static}
+  }
+</style>
+</head>
+<body>
+
+<nav><div class="nav-in">
+  <a class="brand" href="index.html">H. Liz López</a>
+  <div class="nav-right">
+    <div class="links">
+      <a href="index.html"><span class="es">Inicio</span><span class="en">Home</span></a>
+      <a href="#"><span class="es">Publicaciones</span><span class="en">Publications</span></a>
+      <a href="#">CV</a>
+      <a class="on" href="tesis.html"><span class="es">Tesis</span><span class="en">PhD Thesis</span></a>
+      <a href="#"><span class="es">Docencia</span><span class="en">Teaching</span></a>
+      <a href="#"><span class="es">Innovación docente</span><span class="en">Teaching innovation</span></a>
+    </div>
+    <div class="lang" role="group" aria-label="Idioma / Language">
+      <button type="button" data-set="es" class="on">ES</button>
+      <button type="button" data-set="en">EN</button>
+    </div>
+  </div>
+</div></nav>
+
+<header class="thesis-head">
+  <div class="eyebrow"><span class="es">Tesis doctoral</span><span class="en">PhD Thesis</span></div>
+  <h1>New Deep Learning techniques for image analysis: enhancements through information fusion, ensembling and explainability</h1>
+  <div class="meta">
+    <div>
+      <div class="label"><span class="es">Directores</span><span class="en">Supervisors</span></div>
+      <div class="value">Dr. David Camacho Fernández · Dr. Javier Huertas Tato</div>
+    </div>
+    <div>
+      <div class="label"><span class="es">Fecha de lectura</span><span class="en">Defence date</span></div>
+      <div class="value"><span class="es">Febrero de 2024</span><span class="en">February 2024</span></div>
+    </div>
+  </div>
+</header>
+
+<!-- Resumen + ficha -->
+<div class="thesis-body">
+  <div class="abstract">
+    <h3><span class="es">Resumen</span><span class="en">Abstract</span></h3>
+
+    <div class="es">
+      <p class="first">El procesamiento de imagen se enfrenta a un grave problema: las deficiencias de los datasets. En muchas situaciones los datasets no tienen la calidad necesaria para ser procesados mediante técnicas de Deep Learning y obtener los resultados deseados. Por ello, los investigadores han tenido que explorar diferentes técnicas que permitan superar estas limitaciones sin necesidad de ampliar los datasets, ya que en muchas situaciones es imposible, como puede ser el campo de la medicina. Por ello, los investigadores tienen que explorar diferentes vías que permitan crear sistemas para resolver problemas de procesamiento de imagen de manera precisa y efectiva.</p>
+      <p>En esta tesis se abordarán diferentes problemas de procesamiento de imagen mediante técnicas de fusión de información y ensembles. Además, se desarrollarán diferentes técnicas de IA explicativa que permitan tanto a los investigadores como a los usuarios finales de los sistemas de Deep Learning comprender cómo estos sistemas han llegado a la solución final y si están usando la información adecuada para tomar dicha decisión.</p>
+      <p>En primer lugar, se han utilizado técnicas de ensembles para resolver problemas de clasificación dentro del campo de la medicina, más específicamente utilizando radiografías torácicas. Dentro de este dominio se han diseñado tanto sistemas de clasificación binarios como problemas de clasificación multietiqueta. Por otro lado, debido al dominio de aplicación, se han creado diferentes técnicas de visualización basadas en mapas de calor que permitan al personal sanitario entender cómo se ha llegado al resultado final. Las técnicas de visualización son especialmente importantes en este dominio debido al peligro que supone un resultado erróneo del sistema de clasificación, que puede provocar daños en los pacientes.</p>
+      <p>En segundo lugar, se han utilizado técnicas de fusión de información para resolver tareas de regresión dentro del campo de aplicación de los incendios forestales. Se ha creado un sistema de regresión basado en Redes Neuronales Convolucionales capaz de predecir los recursos necesarios en caso de incendios en una comunidad autónoma de España. Para facilitar la aplicación de estas técnicas se generaron unas visualizaciones donde se predicen diariamente los recursos que serían necesarios en caso de incendio en toda el área de estudio.</p>
+      <p>Finalmente, con el objetivo de ampliar el área de aplicación de las técnicas de procesamiento de imagen basadas en ensembles y fusión de información a otras modalidades de datos multimedia (vídeo, entendido como una secuencia de imágenes; audio; y datos multimodales, que combinan los dos anteriores), se realizó una revisión del estado del arte de las técnicas de detección de manipulación para dichos datos. Se analizaron tanto las técnicas de manipulación de datos multimedia como las técnicas de detección, lo que permite crear una visión completa del campo y analizar las áreas menos exploradas y más susceptibles de ser abordadas con las técnicas desarrolladas a lo largo de esta tesis doctoral.</p>
+    </div>
+
+    <div class="en">
+      <p class="first">Image processing faces a serious problem, the deficiencies of datasets. In many situations, datasets do not have the quality necessary to be processed using Deep Learning and obtain the desired results. Therefore, researchers have had to explore different techniques to overcome these limitations without the need to extend the datasets, as in many situations this is impossible, such as in the field of medicine. Therefore, researchers have to explore different ways to create systems to solve image processing problems accurately and effectively.</p>
+      <p>In this thesis, different image processing problems will be addressed by means of information fusion and ensemble techniques. In addition, different explanatory AI techniques will be developed to allow researchers and end users of the systems to understand how these systems have arrived at the final solution and to understand whether they are using the right information to make that decision.</p>
+      <p>Ensemble techniques have first been used to solve classification problems within the medical field, more specifically by using chest radiographs. Within this domain, both binary classification systems and multi-label classification problems have been designed. On the other hand, due to the application domain, different visualisation techniques based on heat maps have been created to allow healthcare personnel to understand how the final result has been reached. Visualisation techniques are especially important in this domain due to the danger of an erroneous result of the classification system, which can cause harm to patients.</p>
+      <p>Secondly, information fusion techniques have been used to solve regression tasks within the wildfire application domain. A regression system based on Convolutional Neural Networks has been created that is capable of predicting the resources needed in the event of wildfires in an autonomous community in Spain. To facilitate the application of these techniques, visualisations were generated to predict the resources that would be necessary in the event of a fire in the entire study area on a daily basis.</p>
+      <p>Finally, with the aim of extending the area of application of image processing techniques using ensembles and information fusion techniques to other multimedia data modalities: video, understood as a sequence of images; audio and multimodal data, which combines the two previous ones. For this purpose, a review of the state of the art of manipulation detection techniques was carried out for the aforementioned multimedia data. For this purpose, both multimedia data manipulation techniques and detection techniques were analysed, which allows us to create a complete vision of the field and to analyse the possible areas that are less explored and more susceptible to be analysed with the techniques developed throughout this doctoral thesis.</p>
+    </div>
+
+    <div class="keywords">
+      <b><span class="es">Palabras clave</span><span class="en">Keywords</span></b>
+      <span class="kw">Deep Learning</span>
+      <span class="kw"><span class="es">Análisis de imagen</span><span class="en">Image analysis</span></span>
+      <span class="kw"><span class="es">Fusión de información</span><span class="en">Information fusion</span></span>
+      <span class="kw">Ensembles</span>
+      <span class="kw"><span class="es">IA explicable</span><span class="en">Explainable AI</span></span>
+    </div>
+  </div>
+
+  <aside class="facts">
+    <h3><span class="es">Ficha</span><span class="en">Details</span></h3>
+    <dl>
+      <div><dt><span class="es">Calificación</span><span class="en">Grade</span></dt><dd><span class="es">Sobresaliente <i>cum laude</i></span><span class="en">Excellent <i>cum laude</i></span><br><span class="badge"><span class="es">Mención Internacional</span><span class="en">International Mention</span></span></dd></div>
+      <div><dt><span class="es">Premio</span><span class="en">Award</span></dt><dd class="award-dd"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="M8.5 13.9L7 22l5-3 5 3-1.5-8.1"/></svg><span><span class="es">Premio Extraordinario de Doctorado<br><small>Curso 2023-2024</small></span><span class="en">Outstanding Doctoral Thesis Award<br><small>Academic year 2023-2024</small></span></span></dd></div>
+      <div><dt><span class="es">Centro</span><span class="en">School</span></dt><dd>E.T.S.I. de Sistemas Informáticos<br><span class="es">Universidad Politécnica de Madrid</span><span class="en">Universidad Politécnica de Madrid (UPM)</span></dd></div>
+      <div><dt><span class="es">Idioma</span><span class="en">Language</span></dt><dd><span class="es">Inglés</span><span class="en">English</span></dd></div>
+      <div><dt>DOI</dt><dd><a href="https://doi.org/10.20868/UPM.thesis.80776" target="_blank" rel="noopener">10.20868/UPM.thesis.80776</a></dd></div>
+    </dl>
+    <div class="actions">
+      <a class="btn primary" href="https://oa.upm.es/80776/1/HELENA_LIZ_LOPEZ.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><span class="es">Descargar PDF</span><span class="en">Download PDF</span></a>
+      <details class="cite">
+        <summary class="btn"><svg viewBox="0 0 24 24"><path d="M7 7h4v4c0 3-2 5-4 6M15 7h4v4c0 3-2 5-4 6"/></svg><span class="es">Cómo citar</span><span class="en">How to cite</span></summary>
+<pre>@phdthesis{lizlopez2024,
+  author = {Liz López, Helena},
+  title  = {New Deep Learning techniques for image
+            analysis: enhancements through information
+            fusion, ensembling and explainability},
+  school = {Universidad Politécnica de Madrid},
+  year   = {2024},
+  doi    = {10.20868/UPM.thesis.80776}
+}</pre>
+      </details>
+    </div>
+  </aside>
+</div>
+
+<!-- Publicaciones derivadas -->
+<section class="related">
+  <h3><span class="es">Publicaciones derivadas de la tesis</span><span class="en">Publications derived from the thesis</span></h3>
+
+  <h4><span class="es">Publicaciones del compendio</span><span class="en">Compendium publications</span></h4>
+  <ol>
+    <li><span class="tag">J1</span><div><b>Liz, H.</b>, Sánchez-Montañés, M., Tagarro, A., Domínguez-Rodríguez, S., Dagan, R., &amp; Camacho, D. (2021). <em>Ensembles of Convolutional Neural Network models for pediatric pneumonia diagnosis</em>. Future Generation Computer Systems, 122, 220–233. <a href="https://doi.org/10.1016/j.future.2021.04.007" target="_blank" rel="noopener">DOI</a>
+      <div class="q"><span class="q1">Q1</span><span class="es">FI 7.187 (JCR 2021)</span><span class="en">IF 7.187 (JCR 2021)</span></div></div></li>
+    <li><span class="tag">J2</span><div><b>Liz, H.</b>, Huertas-Tato, J., Sánchez-Montañés, M., Del Ser, J., &amp; Camacho, D. (2023). <em>Deep learning for understanding multilabel imbalanced Chest X-ray datasets</em>. Future Generation Computer Systems, 144, 291–306. <a href="https://doi.org/10.1016/j.future.2023.03.005" target="_blank" rel="noopener">DOI</a>
+      <div class="q"><span class="q1">Q1</span><span class="es">FI 7.5 (JCR 2022)</span><span class="en">IF 7.5 (JCR 2022)</span></div></div></li>
+    <li><span class="tag">J3</span><div><b>Liz-López, H.</b>, Keita, M., Taleb-Ahmed, A., Hadid, A., Huertas-Tato, J., &amp; Camacho, D. (2024). <em>Generation and detection of manipulated multimodal audiovisual content: Advances, trends and open challenges</em>. Information Fusion, 103, 102103. <a href="https://doi.org/10.1016/j.inffus.2023.102103" target="_blank" rel="noopener">DOI</a>
+      <div class="q"><span class="q1">Q1</span><span class="es">FI 18.6 (JCR 2022)</span><span class="en">IF 18.6 (JCR 2022)</span></div></div></li>
+  </ol>
+
+  <h4><span class="es">Otros artículos en revista</span><span class="en">Other journal articles</span></h4>
+  <ol>
+    <li><span class="tag">J4</span><div>Domínguez-Rodríguez, S., <b>Liz-López, H.</b>, Panizo, A., Ballesteros, Á., Dagan, R., Greenberg, D., … &amp; Camacho, D. (2023). <em>Testing the performance, adequacy, and applicability of an Artificial intelligent model for pediatric pneumonia diagnosis</em>. Computer Methods and Programs in Biomedicine, 107765. <a href="https://doi.org/10.1016/j.cmpb.2023.107765" target="_blank" rel="noopener">DOI</a>
+      <div class="q"><span class="q1">Q1</span><span class="es">FI 6.1 (JCR 2022)</span><span class="en">IF 6.1 (JCR 2022)</span></div></div></li>
+    <li><span class="tag">J5</span><div><b>Liz-López, H.</b>, Huertas-Tato, J., Pérez-Aracil, J., Casanova-Mateo, C., Sanz-Justo, J., &amp; Camacho, D. (2024). <em>Spain on fire: A novel wildfire risk assessment model based on image satellite processing and atmospheric information</em>. Knowledge-Based Systems, 283, 111198. <a href="https://doi.org/10.1016/j.knosys.2023.111198" target="_blank" rel="noopener">DOI</a>
+      <div class="q"><span class="q1">Q1</span><span class="es">FI 8.8 (JCR 2022)</span><span class="en">IF 8.8 (JCR 2022)</span></div></div></li>
+  </ol>
+
+  <h4><span class="es">Congresos</span><span class="en">Conferences</span></h4>
+  <ol>
+    <li><span class="tag">C1</span><div>Moraleda, C., Domínguez-Rodríguez, S., Panizo-LLedot, A., <b>Liz, H.</b>, Dagan, R., Greenberg, D., Rojo, P., Serna-Pascual, M., Gutiérrez, L., Camacho, D., &amp; Tagarro, A. (2020). <em>A Computer-Assisted Tool can categorize radiographs with pneumonia in childhood</em>. 38th Annual Meeting of the European Society for Paediatric Infectious Diseases (ESPID 2020), Rotterdam, the Netherlands. <span class="es">Póster.</span><span class="en">Poster.</span></div></li>
+    <li><span class="tag">C2</span><div>Huertas-García, Á., <b>Liz, H.</b>, Villar-Rodríguez, G., Martín, A., Huertas-Tato, J., &amp; Camacho, D. (2022). <em>AIDA-UPM at SemEval-2022 Task 5: Exploring multimodal late information fusion for multimedia automatic misogyny identification</em>. Proceedings of the 16th International Workshop on Semantic Evaluation (SemEval-2022), 771–779. <a href="https://doi.org/10.18653/v1/2022.semeval-1.107" target="_blank" rel="noopener">DOI</a></div></li>
+    <li><span class="tag">C3</span><div><b>Liz-López, H.</b>, Huertas-Tato, J., &amp; Camacho, D. (2023). <em>Transparency in Medicine: How eXplainable AI is Revolutionizing Patient Care</em>. 2023 International Conference on Network, Multimedia and Information Technology (NMITCON), 1–6. IEEE. <a href="https://doi.org/10.1109/NMITCON58196.2023.10276126" target="_blank" rel="noopener">DOI</a></div></li>
+    <li><span class="tag">C4</span><div><b>Liz-López, H.</b>, Huertas-Tato, J., &amp; Camacho, D. (2023). <em>Transparency in Ensembles: XAI-Based visualisation for Understanding Multilabel Classification from Within</em>. The 12th International Conference on Smart Media and Applications (SMA).</div></li>
+  </ol>
+</section>
+
+<footer>© 2026 Helena Liz López · <span class="es">Hecho con GitHub Pages</span><span class="en">Built with GitHub Pages</span></footer>
+
+<script>
+  (function () {
+    var root = document.documentElement;
+    var buttons = document.querySelectorAll('.lang button');
+    function setLang(l) {
+      root.setAttribute('data-lang', l);
+      root.lang = l;
+      buttons.forEach(function (b) { b.classList.toggle('on', b.dataset.set === l); });
+      try { localStorage.setItem('lang', l); } catch (e) {}
+    }
+    var saved = null;
+    try { saved = localStorage.getItem('lang'); } catch (e) {}
+    setLang(saved || ((navigator.language || 'es').indexOf('es') === 0 ? 'es' : 'en'));
+    buttons.forEach(function (b) { b.addEventListener('click', function () { setLang(b.dataset.set); }); });
+  })();
+</script>
+</body>
+</html>
