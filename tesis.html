@@ -23,6 +23,12 @@
   /* CUERPO: RESUMEN + FICHA */
   .thesis-body{max-width:1080px;margin:auto;padding:48px 24px;display:grid;grid-template-columns:1fr 320px;gap:48px;align-items:start}
   .abstract h3,.related h3,.facts h3{font-family:Fraunces,serif;font-weight:600;font-size:1.6rem;margin-bottom:18px}
+  .abstract-text{position:relative;overflow:hidden}
+  .abstract-text.folded::after{content:"";position:absolute;left:0;right:0;bottom:0;height:90px;background:linear-gradient(rgba(247,244,239,0),var(--bg))}
+  .more-btn{margin-top:14px;font:600 .88rem Inter,sans-serif;color:var(--accent);background:none;border:0;padding:0;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+  .more-btn::after{content:"↓";transition:transform .2s}
+  .more-btn.open::after{transform:rotate(180deg)}
+  .more-btn:hover{text-decoration:underline;text-underline-offset:3px}
   .abstract p{font-size:1.05rem;color:#34404b;text-align:justify;hyphens:auto}
   .abstract p+p{margin-top:14px}
   .abstract p.first::first-letter{float:left;font-family:Fraunces,serif;font-size:3.6rem;line-height:.9;padding:6px 10px 0 0;color:var(--accent)}
@@ -103,6 +109,7 @@
 <div class="thesis-body">
   <div class="abstract">
     <h3><span class="es">Resumen</span><span class="en">Abstract</span></h3>
+    <div class="abstract-text" id="abs-text">
 
     <div class="es">
       <p class="first">El procesamiento de imagen se enfrenta a un grave problema: las deficiencias de los datasets. En muchas situaciones los datasets no tienen la calidad necesaria para ser procesados mediante técnicas de Deep Learning y obtener los resultados deseados. Por ello, los investigadores han tenido que explorar diferentes técnicas que permitan superar estas limitaciones sin necesidad de ampliar los datasets, ya que en muchas situaciones es imposible, como puede ser el campo de la medicina. Por ello, los investigadores tienen que explorar diferentes vías que permitan crear sistemas para resolver problemas de procesamiento de imagen de manera precisa y efectiva.</p>
@@ -119,6 +126,8 @@
       <p>Secondly, information fusion techniques have been used to solve regression tasks within the wildfire application domain. A regression system based on Convolutional Neural Networks has been created that is capable of predicting the resources needed in the event of wildfires in an autonomous community in Spain. To facilitate the application of these techniques, visualisations were generated to predict the resources that would be necessary in the event of a fire in the entire study area on a daily basis.</p>
       <p>Finally, with the aim of extending the area of application of image processing techniques using ensembles and information fusion techniques to other multimedia data modalities: video, understood as a sequence of images; audio and multimodal data, which combines the two previous ones. For this purpose, a review of the state of the art of manipulation detection techniques was carried out for the aforementioned multimedia data. For this purpose, both multimedia data manipulation techniques and detection techniques were analysed, which allows us to create a complete vision of the field and to analyse the possible areas that are less explored and more susceptible to be analysed with the techniques developed throughout this doctoral thesis.</p>
     </div>
+    </div>
+    <button type="button" class="more-btn" id="abs-more" hidden><span class="es">Leer más</span><span class="en">Read more</span></button>
 
     <div class="keywords">
       <b><span class="es">Palabras clave</span><span class="en">Keywords</span></b>
@@ -204,6 +213,38 @@
     try { saved = localStorage.getItem('lang'); } catch (e) {}
     setLang(saved || ((navigator.language || 'es').indexOf('es') === 0 ? 'es' : 'en'));
     buttons.forEach(function (b) { b.addEventListener('click', function () { setLang(b.dataset.set); }); });
+  })();
+</script>
+<script>
+  /* Resumen plegado: como máximo ocupa la altura de la ficha, con «Leer más» para verlo entero */
+  (function () {
+    var col = document.querySelector('.abstract'), text = document.getElementById('abs-text');
+    var btn = document.getElementById('abs-more'), facts = document.querySelector('.facts');
+    var open = false;
+    function fit() {
+      text.style.maxHeight = 'none';
+      var full = text.scrollHeight;
+      var twoCols = getComputedStyle(document.querySelector('.thesis-body')).gridTemplateColumns.split(' ').length > 1;
+      btn.hidden = false;
+      var others = col.offsetHeight - text.offsetHeight;          /* título, botón y palabras clave */
+      var limit = twoCols ? facts.offsetHeight - others : 320;    /* en móvil, un alto fijo */
+      limit = Math.max(limit, 160);
+      if (full <= limit + 40) { btn.hidden = true; text.classList.remove('folded'); return; }
+      if (!open) { text.style.maxHeight = limit + 'px'; text.classList.add('folded'); }
+      else { text.classList.remove('folded'); }
+    }
+    btn.addEventListener('click', function () {
+      open = !open;
+      btn.classList.toggle("open", open);
+      btn.innerHTML = open ? '<span class="es">Leer menos</span><span class="en">Read less</span>'
+                           : '<span class="es">Leer más</span><span class="en">Read more</span>';
+      fit();
+      if (!open) col.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    document.querySelectorAll('.lang button').forEach(function (b) { b.addEventListener('click', function () { setTimeout(fit, 0); }); });
+    window.addEventListener('resize', fit);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+    fit();
   })();
 </script>
 </body>
