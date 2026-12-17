@@ -37,6 +37,14 @@
   .pubs .link{font-size:.8rem;font-weight:600;padding:3px 10px;border:1px solid var(--line);border-radius:6px;color:var(--ink);background:var(--card);transition:.2s}
   .pubs .link:hover{border-color:var(--accent);color:var(--accent)}
 
+  /* BIBTEX */
+  .pubs button.link{font-family:inherit;cursor:pointer}
+  .pubs .link.on{background:var(--accent);border-color:var(--accent);color:#fff}
+  .pubs .bib{position:relative;margin-top:12px}
+  .pubs .bib pre{background:#f4f1ea;border:1px solid var(--line);border-radius:10px;padding:16px 18px;font-size:.78rem;line-height:1.55;white-space:pre-wrap;word-break:break-word;color:#34404b}
+  .pubs .bib-copy{position:absolute;top:10px;right:10px;font:600 .75rem Inter,sans-serif;padding:4px 10px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+  .pubs .bib-copy:hover{border-color:var(--accent);color:var(--accent)}
+
   @media(max-width:640px){
     .pubs li{grid-template-columns:1fr;gap:4px}
   }
@@ -208,6 +216,187 @@
     try { saved = localStorage.getItem('lang'); } catch (e) {}
     setLang(saved || ((navigator.language || 'es').indexOf('es') === 0 ? 'es' : 'en'));
     buttons.forEach(function (b) { b.addEventListener('click', function () { setLang(b.dataset.set); }); });
+  })();
+</script>
+
+<script>
+  /* Citas BibTeX, en el mismo orden en que aparecen las publicaciones en la página */
+  var BIBTEX = [
+`@misc{desouza2026behind,
+  title         = {Behind the Mask: A Taxonomic Analysis of Activities in Online Social Networks},
+  author        = {De Souza, Debora F. and Beltrao, Gabriela and Chulvi, Berta and Dantonio, Sergio and Ozerim, Mehmet Gokay and Torregrosa, Javier and Giron, Adrian and Panizo, Angel and Miralles Gonzalez, Pablo and Liz, Helena and Huertas Tato, Javier and others},
+  year          = {2026},
+  eprint        = {2606.27111},
+  archivePrefix = {arXiv}
+}`,
+`@article{lizlopez2025deep,
+  title   = {Deep Learning Innovations in the Detection of Lung Cancer: Advances, Trends, and Open Challenges},
+  author  = {Liz-López, Helena and Anguera de Sojo-Hernández, Áurea and D'Antonio-Maceiras, Sergio and Díaz-Martínez, Miguel Angel and Camacho, David},
+  journal = {Cognitive Computation},
+  volume  = {17},
+  number  = {2},
+  pages   = {67},
+  year    = {2025},
+  doi     = {10.1007/s12559-025-10408-2}
+}`,
+`@article{bougueffa2024advances,
+  title   = {Advances in AI-Generated Images and Videos},
+  author  = {Bougueffa, Hessen and Keita, Mamadou and Hamidouche, Wassim and Taleb Ahmed, Abdelmalik and Liz López, Helena and Martín, Alejandro and Camacho, David and Hadid, Abdenour},
+  journal = {International Journal of Interactive Multimedia and Artificial Intelligence},
+  volume  = {9},
+  number  = {1},
+  pages   = {173--208},
+  year    = {2024},
+  doi     = {10.9781/ijimai.2024.11.003}
+}`,
+`@article{lizlopez2024generation,
+  title   = {Generation and detection of manipulated multimodal audiovisual content: Advances, trends and open challenges},
+  author  = {Liz-López, Helena and Keita, Mamadou and Taleb-Ahmed, Abdelmalik and Hadid, Abdenour and Huertas-Tato, Javier and Camacho, David},
+  journal = {Information Fusion},
+  volume  = {103},
+  pages   = {102103},
+  year    = {2024},
+  doi     = {10.1016/j.inffus.2023.102103}
+}`,
+`@article{lizlopez2024spain,
+  title   = {Spain on fire: A novel wildfire risk assessment model based on image satellite processing and atmospheric information},
+  author  = {Liz-López, Helena and Huertas-Tato, Javier and Pérez-Aracil, Jorge and Casanova-Mateo, Carlos and Sanz-Justo, Julia and Camacho, David},
+  journal = {Knowledge-Based Systems},
+  volume  = {283},
+  pages   = {111198},
+  year    = {2024},
+  doi     = {10.1016/j.knosys.2023.111198}
+}`,
+`@article{dominguezrodriguez2023testing,
+  title   = {Testing the performance, adequacy, and applicability of an artificial intelligent model for pediatric pneumonia diagnosis},
+  author  = {Domínguez-Rodríguez, Sara and Liz-López, Helena and Panizo-LLedot, Ángel and Ballesteros, Álvaro and Dagan, Ron and Greenberg, David and others},
+  journal = {Computer Methods and Programs in Biomedicine},
+  volume  = {242},
+  pages   = {107765},
+  year    = {2023},
+  doi     = {10.1016/j.cmpb.2023.107765}
+}`,
+`@article{liz2023deep,
+  title   = {Deep learning for understanding multilabel imbalanced Chest X-ray datasets},
+  author  = {Liz, Helena and Huertas-Tato, Javier and Sánchez-Montañés, Manuel and Del Ser, Javier and Camacho, David},
+  journal = {Future Generation Computer Systems},
+  volume  = {144},
+  pages   = {291--306},
+  year    = {2023},
+  doi     = {10.1016/j.future.2023.03.005}
+}`,
+`@article{liz2021ensembles,
+  title   = {Ensembles of Convolutional Neural Network models for pediatric pneumonia diagnosis},
+  author  = {Liz, Helena and Sánchez-Montañés, Manuel and Tagarro, Alfredo and Domínguez-Rodríguez, Sara and Dagan, Ron and Camacho, David},
+  journal = {Future Generation Computer Systems},
+  volume  = {122},
+  pages   = {220--233},
+  year    = {2021},
+  doi     = {10.1016/j.future.2021.04.007}
+}`,
+`@inproceedings{lizlopez2023transparencyensembles,
+  title     = {Transparency in Ensembles: XAI-Based visualisation for Understanding Multilabel Classification from Within},
+  author    = {Liz-López, Helena and Huertas-Tato, Javier and Camacho, David},
+  booktitle = {12th International Conference on Smart Media and Applications (SMA)},
+  year      = {2023}
+}`,
+`@inproceedings{lizlopez2023transparency,
+  title     = {Transparency in Medicine: How eXplainable AI is Revolutionizing Patient Care},
+  author    = {Liz-López, Helena and Huertas-Tato, Javier and Camacho, David},
+  booktitle = {2023 International Conference on Network, Multimedia and Information Technology (NMITCON)},
+  pages     = {1--6},
+  year      = {2023},
+  publisher = {IEEE},
+  doi       = {10.1109/NMITCON58196.2023.10276126}
+}`,
+`@inproceedings{huertasgarcia2022aida,
+  title     = {AIDA-UPM at SemEval-2022 Task 5: Exploring multimodal late information fusion for multimedia automatic misogyny identification},
+  author    = {Huertas-García, Á. and Liz, Helena and Villar-Rodríguez, G. and Martín, A. and Huertas-Tato, Javier and Camacho, David},
+  booktitle = {Proceedings of the 16th International Workshop on Semantic Evaluation (SemEval-2022)},
+  pages     = {771--779},
+  year      = {2022},
+  doi       = {10.18653/v1/2022.semeval-1.107}
+}`,
+`@inproceedings{moraleda2020computer,
+  title     = {A Computer-Assisted Tool can categorize radiographs with pneumonia in childhood},
+  author    = {Moraleda, C. and Domínguez-Rodríguez, S. and Panizo-LLedot, A. and Liz, Helena and Dagan, R. and Greenberg, D. and Rojo, P. and Serna-Pascual, M. and Gutiérrez, L. and Camacho, D. and Tagarro, A.},
+  booktitle = {38th Annual Meeting of the European Society for Paediatric Infectious Diseases (ESPID 2020)},
+  address   = {Rotterdam, the Netherlands},
+  year      = {2020},
+  note      = {Poster}
+}`,
+`@techreport{dantonio2025actitudes,
+  title       = {Actitudes hacia la Ciberseguridad: responsables de seguridad, TIC o CTO de empresas de más de 20 personas},
+  author      = {D'Antonio-Maceiras, Sergio and Liz López, Helena and Hernández Castro, Julio César and Blasco Alís, Jorge},
+  institution = {Cátedra UPM-INCIBE},
+  year        = {2025},
+  url         = {https://catedraciber.etsisi.upm.es/wp-content/uploads/2026/02/InformeEncuestaII-1.pdf}
+}`,
+`@techreport{dantonio2025encuesta,
+  title       = {Encuesta sobre ciberataques en la población general},
+  author      = {D'Antonio-Maceiras, Sergio and Liz López, Helena and Hernández Castro, Julio César and Blasco Alís, Jorge},
+  institution = {Cátedra UPM-INCIBE},
+  year        = {2025},
+  url         = {https://catedraciber.etsisi.upm.es/wp-content/uploads/2026/02/InformeEncuestaI-2.pdf}
+}`,
+`@techreport{dantonio2025victimas,
+  title       = {Encuesta a población que ha sido víctima de ciberdelincuencia en España en 2023-2024},
+  author      = {D'Antonio-Maceiras, Sergio and Liz, Helena and Hernández Castro, Julio César and Blasco Alís, Jorge},
+  institution = {Cátedra INCIBE-UPM},
+  year        = {2025}
+}`,
+`@misc{dantonio2024socialmedia,
+  title     = {List of common social media websites and their subdomains},
+  author    = {D'Antonio-Maceiras, Sergio and Liz, Helena and Zelenkauskaite, Asta},
+  year      = {2024},
+  publisher = {Zenodo},
+  note      = {Dataset},
+  doi       = {10.5281/zenodo.14283628}
+}`
+  ];
+
+  /* Añade a cada publicación un botón «BibTeX» que despliega la cita y permite copiarla */
+  (function () {
+    document.querySelectorAll('.pubs li').forEach(function (li, i) {
+      if (!BIBTEX[i]) return;
+      var body = li.children[1];
+      var meta = body.querySelector('.meta');
+      if (!meta) { meta = document.createElement('div'); meta.className = 'meta'; body.appendChild(meta); }
+
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'link bib-btn';
+      btn.textContent = 'BibTeX';
+      btn.setAttribute('aria-expanded', 'false');
+      meta.appendChild(btn);
+
+      var box = document.createElement('div');
+      box.className = 'bib';
+      box.hidden = true;
+      var pre = document.createElement('pre');
+      pre.textContent = BIBTEX[i];
+      var copy = document.createElement('button');
+      copy.type = 'button';
+      copy.className = 'bib-copy';
+      copy.innerHTML = '<span class="es">Copiar</span><span class="en">Copy</span>';
+      box.appendChild(copy);
+      box.appendChild(pre);
+      body.appendChild(box);
+
+      btn.addEventListener('click', function () {
+        box.hidden = !box.hidden;
+        btn.classList.toggle('on', !box.hidden);
+        btn.setAttribute('aria-expanded', String(!box.hidden));
+      });
+      copy.addEventListener('click', function () {
+        var done = function () {
+          copy.innerHTML = '<span class="es">¡Copiado!</span><span class="en">Copied!</span>';
+          setTimeout(function () { copy.innerHTML = '<span class="es">Copiar</span><span class="en">Copy</span>'; }, 1800);
+        };
+        if (navigator.clipboard) { navigator.clipboard.writeText(BIBTEX[i]).then(done); }
+        else { var r = document.createRange(); r.selectNodeContents(pre); var s = getSelection(); s.removeAllRanges(); s.addRange(r); document.execCommand('copy'); done(); }
+      });
+    });
   })();
 </script>
 </body>
