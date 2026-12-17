@@ -50,6 +50,14 @@
   .pubs .bib-copy{position:absolute;top:10px;right:10px;font:600 .75rem Inter,sans-serif;padding:4px 10px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
   .pubs .bib-copy:hover{border-color:var(--accent);color:var(--accent)}
 
+  /* RESUMEN: CIFRAS A LA IZQUIERDA, GRÁFICO A LA DERECHA */
+  .overview{max-width:1080px;margin:auto;padding:0 24px 24px;display:grid;grid-template-columns:230px 1fr;gap:20px;align-items:stretch}
+  .overview .counts{flex-direction:column;flex-wrap:nowrap;margin-top:0}
+  .overview .counts a{flex:1;align-items:center;padding:16px 22px}
+  .overview .cites{max-width:none;padding:0}
+  .overview .cites-card{height:100%}
+  @media(max-width:860px){.overview{grid-template-columns:1fr}.overview .counts{flex-direction:row;flex-wrap:wrap}}
+
   /* CITAS (datos en directo de OpenAlex) */
   .cites{max-width:1080px;margin:auto;padding:8px 24px 24px}
   .cites[hidden]{display:none}
@@ -105,12 +113,14 @@
 <header class="pub-head">
   <div class="eyebrow"><span class="es">Investigación</span><span class="en">Research</span></div>
   <h1><span class="es">Publicaciones</span><span class="en">Publications</span></h1>
+</header>
+<div class="overview">
   <div class="counts">
     <a href="#revistas"><b>8</b><span><span class="es">Artículos en revista</span><span class="en">Journal articles</span></span></a>
     <a href="#congresos"><b>4</b><span><span class="es">Congresos</span><span class="en">Conferences</span></span></a>
     <a href="#recursos"><b>4</b><span><span class="es">Recursos publicados</span><span class="en">Published resources</span></span></a>
   </div>
-</header>
+
 <!-- CITAS: se rellenan solas con datos de OpenAlex (por ORCID) -->
 <section class="cites" id="citas" hidden>
   <div class="cites-card">
@@ -130,6 +140,7 @@
     </div>
   </div>
 </section>
+</div>
 
 
 <!-- ARTÍCULOS EN REVISTA -->
