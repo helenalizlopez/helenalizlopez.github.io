@@ -25,8 +25,11 @@
   /* LISTAS */
   .pubs{max-width:1080px;margin:auto;padding:24px 24px 16px;scroll-margin-top:72px}
   .pubs h2{font-family:Fraunces,serif;font-weight:600;font-size:1.7rem;margin-bottom:16px}
-  .pubs ol{list-style:none;border-top:1px solid var(--line)}
-  .pubs li{display:grid;grid-template-columns:72px 1fr;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);font-size:.98rem;color:#34404b}
+  .pubs ol{list-style:none;border-bottom:1px solid var(--line)}
+  .pubs li{display:grid;grid-template-columns:72px 1fr;gap:8px;padding:12px 0;font-size:.98rem;color:#34404b}
+  .pubs li.newyear{border-top:1px solid var(--line);padding-top:24px}
+  .pubs li.lastofyear{padding-bottom:24px}
+  .pubs li.sameyear .year{visibility:hidden}
   .pubs .year{font-family:Fraunces,serif;font-weight:600;font-size:1.1rem;color:var(--gold)}
   .pubs .title{display:block;font-family:Fraunces,serif;font-size:1.12rem;font-weight:600;color:var(--ink);line-height:1.35;margin-bottom:4px}
   .pubs .authors{display:block}
@@ -398,6 +401,19 @@
       });
     });
   })();
+</script>
+<script>
+  /* Agrupa por año: el año aparece solo en la primera publicación de cada año y la línea separa años */
+  document.querySelectorAll('.pubs ol').forEach(function (ol) {
+    var items = ol.querySelectorAll('li');
+    items.forEach(function (li, i) {
+      var y = li.querySelector('.year').textContent;
+      var prev = items[i - 1], next = items[i + 1];
+      if (!prev || prev.querySelector('.year').textContent !== y) li.classList.add('newyear');
+      else li.classList.add('sameyear');
+      if (!next || next.querySelector('.year').textContent !== y) li.classList.add('lastofyear');
+    });
+  });
 </script>
 </body>
 </html>
