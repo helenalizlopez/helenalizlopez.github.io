@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Publicaciones · Helena Liz López</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+  /* CABECERA */
+  .pub-head{max-width:1080px;margin:auto;padding:64px 24px 32px}
+  .pub-head .eyebrow{margin-bottom:14px}
+  .pub-head h1{font-size:clamp(2.2rem,4.2vw,3rem);margin-bottom:12px}
+  .pub-head p{color:var(--muted);max-width:640px}
+  .pub-head p a{border-bottom:1px solid currentColor}
+
+  /* RESUMEN EN CIFRAS / NAVEGACIÓN */
+  .counts{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px}
+  .counts a{display:flex;align-items:baseline;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 22px;color:var(--ink);transition:.2s}
+  .counts a:hover{border-color:var(--accent);transform:translateY(-2px)}
+  .counts b{font-family:Fraunces,serif;font-size:1.8rem;font-weight:600;color:var(--accent);line-height:1}
+  .counts span{font-size:.92rem;color:var(--muted)}
+
+  /* LISTAS */
+  .pubs{max-width:1080px;margin:auto;padding:24px 24px 16px;scroll-margin-top:72px}
+  .pubs h2{font-family:Fraunces,serif;font-weight:600;font-size:1.7rem;margin-bottom:16px}
+  .pubs ol{list-style:none;border-top:1px solid var(--line)}
+  .pubs li{display:grid;grid-template-columns:72px 1fr;gap:8px;padding:20px 0;border-bottom:1px solid var(--line);font-size:.98rem;color:#34404b}
+  .pubs .year{font-family:Fraunces,serif;font-weight:600;font-size:1.1rem;color:var(--gold)}
+  .pubs .title{display:block;font-family:Fraunces,serif;font-size:1.12rem;font-weight:600;color:var(--ink);line-height:1.35;margin-bottom:4px}
+  .pubs .authors{display:block}
+  .pubs .venue{display:block;font-style:italic;color:var(--muted);margin-top:2px}
+  .pubs .meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px}
+  .pubs .chip{font-size:.72rem;font-weight:600;letter-spacing:.04em;padding:3px 9px;border-radius:6px;background:var(--accent-soft);color:var(--accent)}
+  .pubs .chip.gold{background:#fbf3e6;color:#7a5520}
+  .pubs .link{font-size:.8rem;font-weight:600;padding:3px 10px;border:1px solid var(--line);border-radius:6px;color:var(--ink);background:var(--card);transition:.2s}
+  .pubs .link:hover{border-color:var(--accent);color:var(--accent)}
+
+  @media(max-width:640px){
+    .pubs li{grid-template-columns:1fr;gap:4px}
+  }
+</style>
+</head>
+<body>
+
+<nav><div class="nav-in">
+  <a class="brand" href="index.html">H. Liz López</a>
+  <div class="nav-right">
+    <div class="links">
+      <a href="index.html"><span class="es">Inicio</span><span class="en">Home</span></a>
+      <a class="on" href="publicaciones.html"><span class="es">Publicaciones</span><span class="en">Publications</span></a>
+      <a href="#">CV</a>
+      <a href="tesis.html"><span class="es">Tesis</span><span class="en">PhD Thesis</span></a>
+      <a href="#"><span class="es">Docencia</span><span class="en">Teaching</span></a>
+      <a href="#"><span class="es">Innovación docente</span><span class="en">Teaching innovation</span></a>
+    </div>
+    <div class="lang" role="group" aria-label="Idioma / Language">
+      <button type="button" data-set="es" class="on">ES</button>
+      <button type="button" data-set="en">EN</button>
+    </div>
+  </div>
+</div></nav>
+
+<header class="pub-head">
+  <div class="eyebrow"><span class="es">Investigación</span><span class="en">Research</span></div>
+  <h1><span class="es">Publicaciones</span><span class="en">Publications</span></h1>
+  <p>
+    <span class="es">Lista completa y actualizada en <a href="https://scholar.google.com/citations?user=A0DEWCsAAAAJ" target="_blank" rel="noopener">Google Scholar</a>. Las publicaciones de innovación educativa están en su propia página.</span>
+    <span class="en">Full, up-to-date list on <a href="https://scholar.google.com/citations?user=A0DEWCsAAAAJ" target="_blank" rel="noopener">Google Scholar</a>. Educational innovation publications have their own page.</span>
+  </p>
+  <div class="counts">
+    <a href="#revistas"><b>8</b><span><span class="es">Artículos en revista</span><span class="en">Journal articles</span></span></a>
+    <a href="#congresos"><b>4</b><span><span class="es">Congresos</span><span class="en">Conferences</span></span></a>
+    <a href="#recursos"><b>4</b><span><span class="es">Recursos publicados</span><span class="en">Published resources</span></span></a>
+  </div>
+</header>
+
+<!-- ARTÍCULOS EN REVISTA -->
+<section class="pubs" id="revistas">
+  <h2><span class="es">Artículos en revista</span><span class="en">Journal articles</span></h2>
+  <ol>
+    <li><span class="year">2026</span><div>
+      <span class="title">Behind the Mask: A Taxonomic Analysis of Activities in Online Social Networks</span>
+      <span class="authors">De Souza, D. F., Beltrao, G., Chulvi, B., Dantonio, S., Ozerim, M. G., Torregrosa, J., Giron, A., Panizo, A., Miralles González, P., <b>Liz, H.</b>, Huertas Tato, J., et al.</span>
+      <span class="venue">arXiv preprint arXiv:2606.27111</span>
+      <div class="meta"><span class="chip gold">Preprint</span><a class="link" href="https://arxiv.org/abs/2606.27111" target="_blank" rel="noopener">arXiv</a></div>
+    </div></li>
+    <li><span class="year">2025</span><div>
+      <span class="title">Deep Learning Innovations in the Detection of Lung Cancer: Advances, Trends, and Open Challenges</span>
+      <span class="authors"><b>Liz-López, H.</b>, Anguera de Sojo-Hernández, Á., D’Antonio-Maceiras, S., Díaz-Martínez, M. A., &amp; Camacho, D.</span>
+      <span class="venue">Cognitive Computation, 17(2), 67</span>
+      <div class="meta"><a class="link" href="https://doi.org/10.1007/s12559-025-10408-2" target="_blank" rel="noopener">DOI</a></div>
+    </div></li>
+    <li><span class="year">2024</span><div>
+      <span class="title">Advances in AI-Generated Images and Videos</span>
+      <span class="authors">Bougueffa, H., Keita, M., Hamidouche, W., Taleb Ahmed, A., <b>Liz López, H.</b>, Martín, A., Camacho, D., &amp; Hadid, A.</span>
+      <span class="venue">International Journal of Interactive Multimedia and Artificial Intelligence, 9(1), 173–208</span>
+      <div class="meta"><a class="link" href="https://doi.org/10.9781/ijimai.2024.11.003" target="_blank" rel="noopener">DOI</a></div>
+    </div></li>
+    <li><span class="year">2024</span><div>
+      <span class="title">Generation and detection of manipulated multimodal audiovisual content: Advances, trends and open challenges</span>
+      <span class="authors"><b>Liz-López, H.</b>, Keita, M., Taleb-Ahmed, A., Hadid, A., Huertas-Tato, J., &amp; Camacho, D.</span>
+      <span class="venue">Information Fusion, 103, 102103</span>
+      <div class="meta"><span class="chip">Q1</span><a class="link" href="https://doi.org/10.1016/j.inffus.2023.102103" target="_blank" rel="noopener">DOI</a></div>
+    </div></li>
+    <li><span class="year">2024</span><div>
+      <span class="title">Spain on fire: A novel wildfire risk assessment model based on image satellite processing and atmospheric information</span>
+      <span class="authors"><b>Liz-López, H.</b>, Huertas-Tato, J., Pérez-Aracil, J., Casanova-Mateo, C., Sanz-Justo, J., &amp; Camacho, D.</span>
+      <span class="venue">Knowledge-Based Systems, 283, 111198</span>
+      <div class="meta"><span class="chip">Q1</span><a class="link" href="https://doi.org/10.1016/j.knosys.2023.111198" target="_blank" rel="noopener">DOI</a></div>
+    </div></li>
+    <li><span class="year">2023</span><div>
+      <span class="title">Testing the performance, adequacy, and applicability of an artificial intelligent model for pediatric pneumonia diagnosis</span>
+      <span class="authors">Domínguez-Rodríguez, S., <b>Liz-López, H.</b>, Panizo-LLedot, Á., Ballesteros, Á., Dagan, R., Greenberg, D., … &amp; Camacho, D.</span>
+      <span class="venue">Computer Methods and Programs in Biomedicine, 242, 107765</span>
+      <div class="meta"><span class="chip">Q1</span><a class="link" href="https://doi.org/10.1016/j.cmpb.2023.107765" target="_blank" rel="noopener">DOI</a></div>
+    </div></li>
+    <li><span class="year">2023</span><div>
+      <span class="title">Deep learning for understanding multilabel imbalanced Chest X-ray datasets</span>
+      <span class="authors"><b>Liz, H.</b>, Huertas-Tato, J., Sánchez-Montañés, M., Del Ser, J., &amp; Camacho, D.</span>
+      <span class="venue">Future Generation Computer Systems, 144, 291–306</span>
+      <div class="meta"><span class="chip">Q1</span><a class="link" href="https://doi.org/10.1016/j.future.2023.03.005" target="_blank" rel="noopener">DOI</a></div>
+    </div></li>
+    <li><span class="year">2021</span><div>
+      <span class="title">Ensembles of Convolutional Neural Network models for pediatric pneumonia diagnosis</span>
+      <span class="authors"><b>Liz, H.</b>, Sánchez-Montañés, M., Tagarro, A., Domínguez-Rodríguez, S., Dagan, R., &amp; Camacho, D.</span>
+      <span class="venue">Future Generation Computer Systems, 122, 220–233</span>
+      <div class="meta"><span class="chip">Q1</span><a class="link" href="https://doi.org/10.1016/j.future.2021.04.007" target="_blank" rel="noopener">DOI</a></div>
+    </div></li>
+  </ol>
+</section>
+
+<!-- CONGRESOS -->
+<section class="pubs" id="congresos">
+  <h2><span class="es">Congresos</span><span class="en">Conferences</span></h2>
+  <ol>
+    <li><span class="year">2023</span><div>
+      <span class="title">Transparency in Ensembles: XAI-Based visualisation for Understanding Multilabel Classification from Within</span>
+      <span class="authors"><b>Liz-López, H.</b>, Huertas-Tato, J., &amp; Camacho, D.</span>
+      <span class="venue">12th International Conference on Smart Media and Applications (SMA)</span>
+    </div></li>
+    <li><span class="year">2023</span><div>
+      <span class="title">Transparency in Medicine: How eXplainable AI is Revolutionizing Patient Care</span>
+      <span class="authors"><b>Liz-López, H.</b>, Huertas-Tato, J., &amp; Camacho, D.</span>
+      <span class="venue">2023 International Conference on Network, Multimedia and Information Technology (NMITCON), IEEE, 1–6</span>
+      <div class="meta"><a class="link" href="https://doi.org/10.1109/NMITCON58196.2023.10276126" target="_blank" rel="noopener">DOI</a></div>
+    </div></li>
+    <li><span class="year">2022</span><div>
+      <span class="title">AIDA-UPM at SemEval-2022 Task 5: Exploring multimodal late information fusion for multimedia automatic misogyny identification</span>
+      <span class="authors">Huertas-García, Á., <b>Liz, H.</b>, Villar-Rodríguez, G., Martín, A., Huertas-Tato, J., &amp; Camacho, D.</span>
+      <span class="venue">Proceedings of the 16th International Workshop on Semantic Evaluation (SemEval-2022), 771–779</span>
+      <div class="meta"><a class="link" href="https://doi.org/10.18653/v1/2022.semeval-1.107" target="_blank" rel="noopener">DOI</a></div>
+    </div></li>
+    <li><span class="year">2020</span><div>
+      <span class="title">A Computer-Assisted Tool can categorize radiographs with pneumonia in childhood</span>
+      <span class="authors">Moraleda, C., Domínguez-Rodríguez, S., Panizo-LLedot, A., <b>Liz, H.</b>, Dagan, R., Greenberg, D., Rojo, P., Serna-Pascual, M., Gutiérrez, L., Camacho, D., &amp; Tagarro, A.</span>
+      <span class="venue">38th Annual Meeting of the European Society for Paediatric Infectious Diseases (ESPID 2020), Rotterdam</span>
+      <div class="meta"><span class="chip gold"><span class="es">Póster</span><span class="en">Poster</span></span></div>
+    </div></li>
+  </ol>
+</section>
+
+<!-- RECURSOS PUBLICADOS -->
+<section class="pubs" id="recursos">
+  <h2><span class="es">Recursos publicados</span><span class="en">Published resources</span></h2>
+  <ol>
+    <li><span class="year">2025</span><div>
+      <span class="title">Actitudes hacia la Ciberseguridad: responsables de seguridad, TIC o CTO de empresas de más de 20 personas</span>
+      <span class="authors">D’Antonio-Maceiras, S., <b>Liz López, H.</b>, Hernández Castro, J. C., &amp; Blasco Alís, J.</span>
+      <span class="venue">Cátedra UPM-INCIBE</span>
+      <div class="meta"><span class="chip gold"><span class="es">Informe</span><span class="en">Report</span></span><a class="link" href="https://catedraciber.etsisi.upm.es/wp-content/uploads/2026/02/InformeEncuestaII-1.pdf" target="_blank" rel="noopener">PDF</a></div>
+    </div></li>
+    <li><span class="year">2025</span><div>
+      <span class="title">Encuesta sobre ciberataques en la población general</span>
+      <span class="authors">D’Antonio-Maceiras, S., <b>Liz López, H.</b>, Hernández Castro, J. C., &amp; Blasco Alís, J.</span>
+      <span class="venue">Cátedra UPM-INCIBE</span>
+      <div class="meta"><span class="chip gold"><span class="es">Informe</span><span class="en">Report</span></span><a class="link" href="https://catedraciber.etsisi.upm.es/wp-content/uploads/2026/02/InformeEncuestaI-2.pdf" target="_blank" rel="noopener">PDF</a></div>
+    </div></li>
+    <li><span class="year">2025</span><div>
+      <span class="title">Encuesta a población que ha sido víctima de ciberdelincuencia en España en 2023-2024</span>
+      <span class="authors">D’Antonio-Maceiras, S., <b>Liz, H.</b>, Hernández Castro, J. C., &amp; Blasco Alís, J.</span>
+      <span class="venue">Cátedra INCIBE-UPM</span>
+      <div class="meta"><span class="chip gold"><span class="es">Informe</span><span class="en">Report</span></span><a class="link" href="https://produccioncientifica.ucm.es/documentos/697a470fca008a30529884c8" target="_blank" rel="noopener"><span class="es">Ver</span><span class="en">View</span></a></div>
+    </div></li>
+    <li><span class="year">2024</span><div>
+      <span class="title">List of common social media websites and their subdomains</span>
+      <span class="authors">D’Antonio-Maceiras, S., <b>Liz, H.</b>, &amp; Zelenkauskaite, A.</span>
+      <span class="venue">Zenodo</span>
+      <div class="meta"><span class="chip gold">Dataset</span><a class="link" href="https://doi.org/10.5281/zenodo.14283628" target="_blank" rel="noopener">DOI</a></div>
+    </div></li>
+  </ol>
+</section>
+
+<footer>© 2026 Helena Liz López · <span class="es">Hecho con GitHub Pages</span><span class="en">Built with GitHub Pages</span></footer>
+
+<script>
+  (function () {
+    var root = document.documentElement;
+    var buttons = document.querySelectorAll('.lang button');
+    function setLang(l) {
+      root.setAttribute('data-lang', l);
+      root.lang = l;
+      buttons.forEach(function (b) { b.classList.toggle('on', b.dataset.set === l); });
+      try { localStorage.setItem('lang', l); } catch (e) {}
+    }
+    var saved = null;
+    try { saved = localStorage.getItem('lang'); } catch (e) {}
+    setLang(saved || ((navigator.language || 'es').indexOf('es') === 0 ? 'es' : 'en'));
+    buttons.forEach(function (b) { b.addEventListener('click', function () { setLang(b.dataset.set); }); });
+  })();
+</script>
+</body>
+</html>
