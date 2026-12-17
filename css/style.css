@@ -71,7 +71,7 @@
 .k-edu{background:#fff;border:2px solid var(--accent)}
 .k-mile{background:var(--gold)}
 .tl-scroll{overflow-x:auto;padding:0 4px 6px;scrollbar-width:thin}
-.timeline{list-style:none;position:relative;display:grid;grid-template-columns:repeat(10,minmax(80px,1fr));min-width:900px;padding:0 44px}
+.timeline{list-style:none;position:relative;display:grid;grid-template-columns:repeat(8,minmax(96px,1fr));min-width:900px;padding:0 44px}
 /* la línea pasa por el centro de los puntos */
 .timeline::before{content:"";position:absolute;left:0;right:0;top:calc(var(--h) + 14px);height:2px;background:linear-gradient(90deg,var(--line),var(--accent) 70%,var(--gold))}
 .timeline{--h:124px}
