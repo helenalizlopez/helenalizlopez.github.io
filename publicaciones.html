@@ -50,6 +50,33 @@
   .pubs .bib-copy{position:absolute;top:10px;right:10px;font:600 .75rem Inter,sans-serif;padding:4px 10px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
   .pubs .bib-copy:hover{border-color:var(--accent);color:var(--accent)}
 
+  /* CITAS (datos en directo de OpenAlex) */
+  .cites{max-width:1080px;margin:auto;padding:8px 24px 24px}
+  .cites[hidden]{display:none}
+  .cites-card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px 32px;display:grid;grid-template-columns:200px 1fr;gap:32px;align-items:center}
+  .cites-stats{display:grid;gap:18px}
+  .cites-stats div b{display:block;font-family:Fraunces,serif;font-size:2.2rem;font-weight:600;color:var(--ink);line-height:1}
+  .cites-stats div span{font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600}
+  .cites-chart{position:relative}
+  .cites-chart h3{font-family:Fraunces,serif;font-weight:600;font-size:1.15rem;margin-bottom:10px}
+  .cites-chart svg{display:block;width:100%;height:220px;overflow:visible}
+  .cites-chart .grid line{stroke:#ece6db;stroke-width:1}
+  .cites-chart .axis text{font:500 11px Inter,sans-serif;fill:var(--muted)}
+  .cites-chart .bar{fill:var(--accent);transition:fill .15s}
+  .cites-chart .bar.partial{fill:#7aa6a9}
+  .cites-chart .hit{fill:transparent;cursor:default}
+  .cites-chart g.col:hover .bar{fill:#174b51}
+  .cites-chart g.col:hover .bar.partial{fill:#5b8f93}
+  .cites-chart .val{font:600 11px Inter,sans-serif;fill:var(--ink)}
+  .cites-tip{position:absolute;pointer-events:none;background:var(--ink);color:#fff;font-size:.8rem;padding:6px 10px;border-radius:8px;white-space:nowrap;transform:translate(-50%,-110%);opacity:0;transition:opacity .12s}
+  .cites-tip b{font-weight:600}
+  .cites-foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-top:10px;font-size:.78rem;color:var(--muted)}
+  .cites-foot a{color:var(--muted);border-bottom:1px solid currentColor}
+  .cites-foot details summary{cursor:pointer}
+  .cites-foot table{margin-top:8px;border-collapse:collapse;font-size:.8rem}
+  .cites-foot td,.cites-foot th{padding:3px 12px 3px 0;text-align:left}
+  @media(max-width:760px){.cites-card{grid-template-columns:1fr;padding:24px}.cites-stats{grid-template-columns:repeat(3,1fr)}.cites-stats div b{font-size:1.7rem}}
+
   @media(max-width:640px){
     .pubs li{grid-template-columns:1fr;gap:4px}
   }
@@ -84,6 +111,26 @@
     <a href="#recursos"><b>4</b><span><span class="es">Recursos publicados</span><span class="en">Published resources</span></span></a>
   </div>
 </header>
+<!-- CITAS: se rellenan solas con datos de OpenAlex (por ORCID) -->
+<section class="cites" id="citas" hidden>
+  <div class="cites-card">
+    <div class="cites-stats">
+      <div><b id="c-total">–</b><span><span class="es">Citas</span><span class="en">Citations</span></span></div>
+      <div><b id="c-h">–</b><span><span class="es">Índice h</span><span class="en">h-index</span></span></div>
+      <div><b id="c-i10">–</b><span><span class="es">Índice i10</span><span class="en">i10-index</span></span></div>
+    </div>
+    <div class="cites-chart">
+      <h3><span class="es">Citas por año</span><span class="en">Citations per year</span></h3>
+      <svg id="c-svg" role="img" aria-labelledby="c-desc"><desc id="c-desc">Citas por año</desc></svg>
+      <div class="cites-tip" id="c-tip"></div>
+      <div class="cites-foot">
+        <span><span class="es">Datos de</span><span class="en">Data from</span> <a href="https://openalex.org/authors/orcid:0000-0003-4962-6314" target="_blank" rel="noopener">OpenAlex</a>, <span class="es">actualizados automáticamente</span><span class="en">updated automatically</span></span>
+        <details><summary><span class="es">Ver tabla</span><span class="en">View table</span></summary><table id="c-table"></table></details>
+      </div>
+    </div>
+  </div>
+</section>
+
 
 <!-- ARTÍCULOS EN REVISTA -->
 <section class="pubs" id="revistas">
@@ -427,6 +474,89 @@
     a.innerHTML = title.innerHTML;
     title.replaceWith(a);
   });
+</script>
+<script>
+  /* Gráfico de citas por año con datos en directo de OpenAlex */
+  (function () {
+    var ORCID = '0000-0003-4962-6314';
+    var FIRST_YEAR = 2021;
+    var svgNS = 'http://www.w3.org/2000/svg';
+    var data = [];
+
+    function el(name, attrs, parent) {
+      var n = document.createElementNS(svgNS, name);
+      for (var k in attrs) n.setAttribute(k, attrs[k]);
+      if (parent) parent.appendChild(n);
+      return n;
+    }
+    function niceMax(v) {
+      var p = Math.pow(10, Math.floor(Math.log10(v || 1)));
+      var steps = [1, 1.2, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10];
+      for (var i = 0; i < steps.length; i++) if (steps[i] * p >= v) return steps[i] * p;
+      return 10 * p;
+    }
+    function draw() {
+      var svg = document.getElementById('c-svg');
+      var tip = document.getElementById('c-tip');
+      while (svg.lastChild && svg.lastChild.tagName !== 'desc') svg.removeChild(svg.lastChild);
+      var W = svg.clientWidth, H = 220, padL = 34, padB = 24, padT = 18;
+      var max = niceMax(Math.max.apply(null, data.map(function (d) { return d.c; })));
+      var plotW = W - padL, plotH = H - padB - padT;
+      var y = function (v) { return padT + plotH - (v / max) * plotH; };
+
+      var grid = el('g', { 'class': 'grid' }, svg), axis = el('g', { 'class': 'axis' }, svg);
+      for (var t = 0; t <= 4; t++) {
+        var v = max * t / 4, yy = y(v);
+        el('line', { x1: padL, x2: W, y1: yy, y2: yy }, grid);
+        el('text', { x: padL - 8, y: yy + 4, 'text-anchor': 'end' }, axis).textContent = Math.round(v);
+      }
+      var band = plotW / data.length, bw = Math.min(46, band * 0.62);
+      var thisYear = new Date().getFullYear();
+      data.forEach(function (d, i) {
+        var cx = padL + band * i + band / 2, x = cx - bw / 2, top = y(d.c), h = y(0) - top;
+        var g = el('g', { 'class': 'col' }, svg);
+        var r = Math.min(4, h);
+        /* barra con las esquinas de arriba redondeadas y base recta */
+        el('path', { 'class': 'bar' + (d.y === thisYear ? ' partial' : ''),
+          d: 'M' + x + ',' + y(0) + 'V' + (top + r) + 'Q' + x + ',' + top + ' ' + (x + r) + ',' + top +
+             'H' + (x + bw - r) + 'Q' + (x + bw) + ',' + top + ' ' + (x + bw) + ',' + (top + r) + 'V' + y(0) + 'Z' }, g);
+        el('text', { x: cx, y: H - 6, 'text-anchor': 'middle' }, axis).textContent = d.y;
+        if (i === data.length - 1 || d.c === max) {
+          var lbl = el('text', { 'class': 'val', x: cx, y: top - 6, 'text-anchor': 'middle' }, g);
+          lbl.textContent = d.c;
+        }
+        var hit = el('rect', { 'class': 'hit', x: padL + band * i, y: padT, width: band, height: plotH }, g);
+        hit.addEventListener('mousemove', function () {
+          var en = document.documentElement.getAttribute('data-lang') === 'en';
+          var note = d.y === thisYear ? (en ? ' (so far)' : ' (en curso)') : '';
+          tip.innerHTML = '<b>' + d.y + '</b>' + note + ' · ' + d.c + (en ? ' citations' : ' citas');
+          tip.style.left = cx + 'px'; tip.style.top = top + 'px'; tip.style.opacity = 1;
+        });
+        hit.addEventListener('mouseleave', function () { tip.style.opacity = 0; });
+      });
+      el('line', { x1: padL, x2: W, y1: y(0), y2: y(0), stroke: '#cfc6b6', 'stroke-width': 1 }, svg);
+    }
+
+    fetch('https://api.openalex.org/authors/orcid:' + ORCID)
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (a) {
+        var byYear = {};
+        (a.counts_by_year || []).forEach(function (c) { byYear[c.year] = c.cited_by_count; });
+        var last = new Date().getFullYear();
+        for (var yr = FIRST_YEAR; yr <= last; yr++) data.push({ y: yr, c: byYear[yr] || 0 });
+        if (!data.length) return;
+        document.getElementById('c-total').textContent = a.cited_by_count;
+        document.getElementById('c-h').textContent = a.summary_stats.h_index;
+        document.getElementById('c-i10').textContent = a.summary_stats.i10_index;
+        document.getElementById('c-table').innerHTML = '<tr><th>Año / Year</th><th>Citas / Citations</th></tr>' +
+          data.map(function (d) { return '<tr><td>' + d.y + '</td><td>' + d.c + '</td></tr>'; }).join('');
+        document.getElementById('c-desc').textContent = data.map(function (d) { return d.y + ': ' + d.c; }).join(', ');
+        document.getElementById('citas').hidden = false;
+        draw();
+        window.addEventListener('resize', draw);
+      })
+      .catch(function () { /* si OpenAlex no responde, la sección se queda oculta */ });
+  })();
 </script>
 </body>
 </html>
