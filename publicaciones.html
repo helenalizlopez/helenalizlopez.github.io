@@ -32,6 +32,8 @@
   .pubs li.sameyear .year{visibility:hidden}
   .pubs .year{font-family:Fraunces,serif;font-weight:600;font-size:1.1rem;color:var(--gold)}
   .pubs .title{display:block;font-family:Fraunces,serif;font-size:1.12rem;font-weight:600;color:var(--ink);line-height:1.35;margin-bottom:4px}
+  a.title{transition:color .2s}
+  a.title:hover{color:var(--accent);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
   .pubs .authors{display:block}
   .pubs .venue{display:block;font-style:italic;color:var(--muted);margin-top:2px}
   .pubs .meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px}
@@ -413,6 +415,21 @@
       else li.classList.add('sameyear');
       if (!next || next.querySelector('.year').textContent !== y) li.classList.add('lastofyear');
     });
+  });
+</script>
+<script>
+  /* El título de cada publicación enlaza a la publicación (DOI, arXiv, PDF...), si tiene enlace */
+  document.querySelectorAll('.pubs li').forEach(function (li) {
+    var link = li.querySelector('.meta a.link');
+    var title = li.querySelector('.title');
+    if (!link || !title) return;
+    var a = document.createElement('a');
+    a.href = link.href;
+    a.target = '_blank';
+    a.rel = 'noopener';
+    a.className = 'title';
+    a.innerHTML = title.innerHTML;
+    title.replaceWith(a);
   });
 </script>
 </body>
