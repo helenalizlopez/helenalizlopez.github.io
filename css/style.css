@@ -64,12 +64,6 @@
 
 /* ---------- LÍNEA TEMPORAL HORIZONTAL (portada) ---------- */
 .timeline-sec{padding-top:24px;padding-bottom:24px}
-.tl-legend{display:flex;flex-wrap:wrap;gap:18px;margin:-16px 0 8px;font-size:.8rem;color:var(--muted)}
-.tl-legend > span{display:inline-flex;align-items:center;gap:7px}
-.tl-legend i{width:10px;height:10px;border-radius:50%;display:inline-block}
-.k-job{background:var(--accent)}
-.k-edu{background:#fff;border:2px solid var(--accent)}
-.k-mile{background:var(--gold)}
 .tl-scroll{overflow-x:auto;padding:0 4px 6px;scrollbar-width:thin}
 .timeline{list-style:none;position:relative;display:grid;grid-template-columns:repeat(8,minmax(96px,1fr));min-width:900px;padding:0 44px}
 /* la línea pasa por el centro de los puntos */
@@ -91,3 +85,6 @@
 .tl-card p{font-size:.72rem;color:var(--muted);line-height:1.35}
 .tl-item.now h3{color:var(--accent)}
 @media(max-width:760px){.timeline{--h:126px}}
+
+/* Portada más ancha */
+body.home .nav-in,body.home .hero,body.home section{max-width:1280px}
