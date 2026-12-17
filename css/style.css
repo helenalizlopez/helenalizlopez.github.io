@@ -75,14 +75,14 @@
 .tl-item.edu .tl-dot{background:#fff;color:var(--accent);border:2px solid var(--accent)}
 .tl-item.mile .tl-dot{background:var(--gold)}
 .tl-item:hover .tl-dot{transform:scale(1.15)}
-.tl-card{width:168px;height:var(--h);display:flex;flex-direction:column;justify-content:flex-end;text-align:center;padding:0 4px 10px}
+.tl-card{width:200px;height:var(--h);display:flex;flex-direction:column;justify-content:flex-end;text-align:center;padding:0 4px 10px}
 .tl-item:nth-child(odd) .tl-card{order:1}
 .tl-item:nth-child(even) .tl-card{order:3;justify-content:flex-start;padding:10px 4px 0}
 .tl-item:nth-child(odd)::after{content:"";order:3;height:var(--h)}
 .tl-item:nth-child(even)::before{content:"";order:1;height:var(--h)}
-.tl-date{display:block;font-size:.66rem;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--gold);margin-bottom:2px}
-.tl-card h3{font-family:Fraunces,serif;font-weight:600;font-size:.86rem;line-height:1.25;color:var(--ink);margin-bottom:2px}
-.tl-card p{font-size:.72rem;color:var(--muted);line-height:1.35}
+.tl-date{display:block;font-size:.7rem;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--gold);margin-bottom:2px}
+.tl-card h3{font-family:Fraunces,serif;font-weight:600;font-size:.92rem;line-height:1.25;color:var(--ink);margin-bottom:2px}
+.tl-card p{font-size:.76rem;color:var(--muted);line-height:1.35}
 .tl-item.now h3{color:var(--accent)}
 @media(max-width:760px){.timeline{--h:126px}}
 
