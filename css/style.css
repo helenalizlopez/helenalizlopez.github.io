@@ -64,11 +64,12 @@
 
 /* ---------- LÍNEA TEMPORAL HORIZONTAL (portada) ---------- */
 .timeline-sec{padding-top:24px;padding-bottom:24px}
-.tl-scroll{overflow-x:auto;padding:0 4px 6px;scrollbar-width:thin}
+.tl-scroll{overflow:visible;padding:0 4px 6px}
+@media(max-width:1000px){.tl-scroll{overflow-x:auto;overflow-y:hidden;scrollbar-width:thin}}
 .timeline{list-style:none;position:relative;display:grid;grid-template-columns:repeat(8,minmax(96px,1fr));min-width:900px;padding:0 44px}
 /* la línea pasa por el centro de los puntos */
 .timeline::before{content:"";position:absolute;left:0;right:0;top:calc(var(--h) + 14px);height:2px;background:linear-gradient(90deg,var(--line),var(--accent) 70%,var(--gold))}
-.timeline{--h:124px}
+.timeline{--h:150px}
 .tl-item{position:relative;display:flex;flex-direction:column;align-items:center}
 .tl-dot{order:2;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:#fff;box-shadow:0 0 0 4px var(--bg);z-index:1;transition:transform .2s}
 .tl-dot svg{width:14px;height:14px}
@@ -84,7 +85,7 @@
 .tl-card h3{font-family:Fraunces,serif;font-weight:600;font-size:.92rem;line-height:1.25;color:var(--ink);margin-bottom:2px}
 .tl-card p{font-size:.76rem;color:var(--muted);line-height:1.35}
 .tl-item.now h3{color:var(--accent)}
-@media(max-width:760px){.timeline{--h:126px}}
+@media(max-width:760px){.timeline{--h:150px}}
 
 /* Portada más ancha */
 body.home .nav-in,body.home .hero,body.home section{max-width:1280px}
