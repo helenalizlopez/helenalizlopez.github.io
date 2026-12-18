@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Divulgación · Helena Liz López</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+  /* CABECERA */
+  .doc-head{max-width:1080px;margin:auto;padding:64px 24px 24px}
+  .doc-head .eyebrow{margin-bottom:14px}
+  .doc-head h1{font-size:clamp(2.2rem,4.2vw,3rem);margin-bottom:12px}
+  .doc-head p{color:var(--muted);max-width:680px}
+  .doc-counts{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+  .doc-counts a{display:flex;align-items:baseline;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 20px;transition:border-color .2s,transform .2s}
+  .doc-counts a:hover{border-color:var(--accent);transform:translateY(-2px)}
+  .doc-counts b{font-family:Fraunces,serif;font-size:1.7rem;font-weight:600;color:var(--accent);line-height:1}
+  .doc-counts span{font-size:.9rem;color:var(--muted)}
+
+  /* SECCIONES */
+  .doc{max-width:1080px;margin:auto;padding:32px 24px 16px;scroll-margin-top:72px}
+  .doc h2{font-family:Fraunces,serif;font-weight:600;font-size:1.7rem;margin-bottom:6px}
+  .doc .sub{color:var(--muted);margin-bottom:22px;font-size:.95rem}
+
+  /* ASIGNATURAS: una debajo de otra */
+  .courses{list-style:none;border-bottom:1px solid var(--line)}
+  .course{display:grid;grid-template-columns:52px 1fr;column-gap:18px;row-gap:6px;padding:22px 0;border-top:1px solid var(--line)}
+  .course .top{display:contents}
+  .course .ic{grid-row:1 / span 5;width:44px;height:44px;border-radius:12px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center}
+  .course .ic svg{width:22px;height:22px}
+  .course > *:not(.top){grid-column:2}
+  .course h3{grid-column:2;font-family:Fraunces,serif;font-weight:600;font-size:1.15rem;line-height:1.3;color:var(--ink)}
+  .course .deg{font-size:.93rem;color:#34404b;line-height:1.55}
+  .course .deg li{list-style:none;padding-left:14px;position:relative}
+  .course .deg li::before{content:"";position:absolute;left:0;top:.62em;width:5px;height:5px;border-radius:50%;background:var(--gold)}
+  .course .school{font-size:.88rem;color:var(--muted);font-style:italic}
+  .course .info{font-size:.85rem;color:var(--muted)}
+  .years{display:flex;flex-wrap:wrap;gap:6px;padding-top:4px}
+  .years span{font-size:.76rem;font-weight:600;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:3px 10px}
+  .years span.now{background:var(--gold);color:#fff}
+  @media(max-width:640px){.course{grid-template-columns:1fr}.course .ic{grid-row:auto}.course > *:not(.top),.course h3{grid-column:1}}
+
+  /* SEMINARIOS Y TFG (lista agrupada por año, como en Publicaciones) */
+  .yl{list-style:none;border-bottom:1px solid var(--line)}
+  .yl li{display:grid;grid-template-columns:96px 1fr;gap:8px;padding:12px 0;color:#34404b}
+  .yl li.newyear{border-top:1px solid var(--line);padding-top:24px}
+  .yl li.lastofyear{padding-bottom:24px}
+  .yl li.sameyear .year{visibility:hidden}
+  .yl .year{font-family:Fraunces,serif;font-weight:600;color:var(--gold);font-size:1.05rem}
+  .yl .title{display:block;font-family:Fraunces,serif;font-weight:600;font-size:1.08rem;color:var(--ink);line-height:1.35;margin-bottom:4px}
+  .yl a.title:hover{color:var(--accent);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+  .yl .who{display:block;font-size:.93rem}
+  .yl .where{display:block;font-size:.88rem;color:var(--muted);font-style:italic}
+  @media(max-width:640px){
+    .yl li{grid-template-columns:1fr;gap:4px}
+    .yl li.sameyear .year{display:none}
+  }
+  /* DIVULGACIÓN */
+  .yl .medium{display:inline-block;font-size:.72rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:2px 10px;margin-bottom:6px}
+  .yl a.title:hover{color:var(--accent);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+</style>
+</head>
+<body>
+
+<nav><div class="nav-in">
+  <a class="brand" href="index.html">H. Liz López</a>
+  <div class="nav-right">
+    <div class="links">
+      <a href="index.html"><span class="es">Inicio</span><span class="en">Home</span></a>
+      <a href="publicaciones.html"><span class="es">Publicaciones</span><span class="en">Publications</span></a>
+      <a href="tesis.html"><span class="es">Tesis</span><span class="en">PhD Thesis</span></a>
+      <a href="docencia.html"><span class="es">Docencia</span><span class="en">Teaching</span></a>
+      <a href="innovacion.html"><span class="es">Innovación docente</span><span class="en">Teaching innovation</span></a>
+      <a class="on" href="divulgacion.html"><span class="es">Divulgación</span><span class="en">Outreach</span></a>
+    </div>
+    <div class="lang" role="group" aria-label="Idioma / Language">
+      <button type="button" data-set="es" class="on">ES</button>
+      <button type="button" data-set="en">EN</button>
+    </div>
+  </div>
+</div></nav>
+
+<header class="doc-head">
+  <div class="eyebrow"><span class="es">Divulgación</span><span class="en">Outreach</span></div>
+  <h1><span class="es">En los medios</span><span class="en">In the media</span></h1>
+  <p><span class="es">Entrevistas y colaboraciones con medios de comunicación sobre inteligencia artificial, deepfakes, desinformación e incendios forestales.</span><span class="en">Interviews and contributions to the media on artificial intelligence, deepfakes, disinformation and wildfires.</span></p>
+</header>
+
+<section class="doc" id="medios">
+  <ol class="yl">
+    <li><span class="year">2025</span><div>
+      <span class="medium">Newtral</span>
+      <a class="title" href="https://www.newtral.es/grok-hitler-antisemita/20250712/" target="_blank" rel="noopener">Cómo se entrena Grok, la IA de X, y por qué ha elogiado a Hitler y realizado comentarios antisemitas</a>
+      <span class="where"><span class="es">12 de julio de 2025</span><span class="en">12 July 2025</span></span>
+    </div></li>
+    <li><span class="year">2025</span><div>
+      <span class="medium">Vogue</span>
+      <a class="title" href="https://www.vogue.es/articulos/identificar-imagenes-audios-generados-ia" target="_blank" rel="noopener">¿Podemos identificar imágenes y audios generados con IA?</a>
+      <span class="where"><span class="es">19 de junio de 2025</span><span class="en">19 June 2025</span></span>
+    </div></li>
+    <li><span class="year">2024</span><div>
+      <span class="medium">VerificaRTVE</span>
+      <a class="title" href="https://www.rtve.es/noticias/20241213/grok-inteligencia-artificial-riesgo-su-potencial-para-desinformar/16371778.shtml" target="_blank" rel="noopener">Grok: la inteligencia artificial de X y el riesgo de su potencial para desinformar</a>
+      <span class="where"><span class="es">13 de diciembre de 2024</span><span class="en">13 December 2024</span></span>
+    </div></li>
+    <li><span class="year">2024</span><div>
+      <span class="medium">Newtral</span>
+      <a class="title" href="https://www.newtral.es/deepfakes-audiovisuales/20241022/" target="_blank" rel="noopener">¿Qué hace falta para que tus ojos vean algo que nunca ocurrió? Así se crean los deepfakes en vídeo y en imagen</a>
+      <span class="where"><span class="es">22 de octubre de 2024</span><span class="en">22 October 2024</span></span>
+    </div></li>
+    <li><span class="year">2024</span><div>
+      <span class="medium">Newtral</span>
+      <a class="title" href="https://www.newtral.es/deepfakes-deteccion/20241022/" target="_blank" rel="noopener">Por qué no estamos cerca de poder detectar todos los deepfakes, y quizá nunca lo estemos</a>
+      <span class="where"><span class="es">22 de octubre de 2024</span><span class="en">22 October 2024</span></span>
+    </div></li>
+    <li><span class="year">2024</span><div>
+      <span class="medium">Newtral</span>
+      <a class="title" href="https://www.newtral.es/deepfakes-audio/20241022/" target="_blank" rel="noopener">Cómo se crea y cómo se detecta un deepfake de audio: mínimo esfuerzo y máximo riesgo</a>
+      <span class="where"><span class="es">22 de octubre de 2024</span><span class="en">22 October 2024</span></span>
+    </div></li>
+    <li><span class="year">2024</span><div>
+      <span class="medium">El Periódico de Aragón</span>
+      <a class="title" href="https://www.elperiodicodearagon.com/redactor/2024/03/09/sobresaliente-helena-liz-lopez-99197766.html" target="_blank" rel="noopener">Sobresaliente para Helena Liz López</a>
+      <span class="where"><span class="es">9 de marzo de 2024</span><span class="en">9 March 2024</span></span>
+    </div></li>
+    <li><span class="year">2023</span><div>
+      <span class="medium">RTVE</span>
+      <span class="title">La IA como herramienta para combatir los incendios</span>
+      <span class="where"><span class="es">5 de diciembre de 2023</span><span class="en">5 December 2023</span></span>
+    </div></li>
+    <li><span class="year">2023</span><div>
+      <span class="medium">Blog de AEMET</span>
+      <a class="title" href="https://aemetblog.es/2023/11/28/algoritmos-contra-las-llamas-las-posibilidades-de-la-ia-en-la-gestion-de-incendios-forestales1/" target="_blank" rel="noopener">Algoritmos contra las llamas: las posibilidades de la IA en la gestión de incendios forestales</a>
+      <span class="where"><span class="es">28 de noviembre de 2023</span><span class="en">28 November 2023</span></span>
+    </div></li>
+  </ol>
+</section>
+
+<footer>© 2026 Helena Liz López · <span class="es">Hecho con GitHub Pages</span><span class="en">Built with GitHub Pages</span></footer>
+
+<script>
+  (function () {
+    var root = document.documentElement;
+    var buttons = document.querySelectorAll('.lang button');
+    function setLang(l) {
+      root.setAttribute('data-lang', l);
+      root.lang = l;
+      buttons.forEach(function (b) { b.classList.toggle('on', b.dataset.set === l); });
+      try { localStorage.setItem('lang', l); } catch (e) {}
+    }
+    var saved = null;
+    try { saved = localStorage.getItem('lang'); } catch (e) {}
+    setLang(saved || ((navigator.language || 'es').indexOf('es') === 0 ? 'es' : 'en'));
+    buttons.forEach(function (b) { b.addEventListener('click', function () { setLang(b.dataset.set); }); });
+  })();
+</script>
+
+<script>
+  /* Agrupa por año: el año aparece solo una vez y la línea separa años */
+  document.querySelectorAll('.yl').forEach(function (ol) {
+    var items = ol.querySelectorAll('li');
+    items.forEach(function (li, i) {
+      var y = li.querySelector('.year').textContent;
+      var prev = items[i - 1], next = items[i + 1];
+      li.classList.add(!prev || prev.querySelector('.year').textContent !== y ? 'newyear' : 'sameyear');
+      if (!next || next.querySelector('.year').textContent !== y) li.classList.add('lastofyear');
+    });
+  });
+</script>
+</body>
+</html>

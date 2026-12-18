@@ -89,3 +89,17 @@
 
 /* Portada más ancha */
 body.home .nav-in,body.home .hero,body.home section{max-width:1280px}
+
+/* ---------- EN LOS MEDIOS (portada) ---------- */
+.media-head{justify-content:space-between}
+.see-all{font-size:.9rem;font-weight:600;color:var(--accent);white-space:nowrap}
+.see-all:hover{text-decoration:underline;text-underline-offset:3px}
+.media-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.media-card{display:flex;flex-direction:column;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px;transition:transform .2s,border-color .2s,box-shadow .2s}
+.media-card:hover{transform:translateY(-3px);border-color:#cfe0de;box-shadow:0 14px 30px -22px rgba(29,92,99,.55)}
+.mc-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.mc-medium{font-size:.72rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:2px 10px}
+.mc-date{font-size:.8rem;color:var(--muted)}
+.mc-title{font-family:Fraunces,serif;font-weight:600;font-size:1.02rem;line-height:1.35;color:var(--ink)}
+.mc-go{margin-top:auto;font-size:.85rem;font-weight:600;color:var(--accent)}
+@media(max-width:860px){.media-grid{grid-template-columns:1fr}}
