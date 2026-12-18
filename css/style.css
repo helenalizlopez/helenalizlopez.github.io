@@ -116,3 +116,6 @@ body.home .nav-in,body.home .hero,body.home section{max-width:1280px}
 .more:hover .more-menu,.more.open .more-menu,.more:focus-within .more-menu{opacity:1;visibility:visible;transform:none}
 .more-menu a{padding:8px 12px;border-radius:8px;white-space:nowrap}
 .more-menu a:hover{background:var(--accent-soft)}
+
+/* Sobre mí: sin margen extra en el primer párrafo en inglés */
+.about p.es+p.en{margin-top:0}
