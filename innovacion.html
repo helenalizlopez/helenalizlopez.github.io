@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Innovación docente · Helena Liz López</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+  /* CABECERA */
+  .doc-head{max-width:1080px;margin:auto;padding:64px 24px 24px}
+  .doc-head .eyebrow{margin-bottom:14px}
+  .doc-head h1{font-size:clamp(2.2rem,4.2vw,3rem);margin-bottom:12px}
+  .doc-head p{color:var(--muted);max-width:680px}
+  .doc-counts{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+  .doc-counts a{display:flex;align-items:baseline;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 20px;transition:border-color .2s,transform .2s}
+  .doc-counts a:hover{border-color:var(--accent);transform:translateY(-2px)}
+  .doc-counts b{font-family:Fraunces,serif;font-size:1.7rem;font-weight:600;color:var(--accent);line-height:1}
+  .doc-counts span{font-size:.9rem;color:var(--muted)}
+
+  /* SECCIONES */
+  .doc{max-width:1080px;margin:auto;padding:32px 24px 16px;scroll-margin-top:72px}
+  .doc h2{font-family:Fraunces,serif;font-weight:600;font-size:1.7rem;margin-bottom:6px}
+  .doc .sub{color:var(--muted);margin-bottom:22px;font-size:.95rem}
+
+  /* ASIGNATURAS: una debajo de otra */
+  .courses{list-style:none;border-bottom:1px solid var(--line)}
+  .course{display:grid;grid-template-columns:52px 1fr;column-gap:18px;row-gap:6px;padding:22px 0;border-top:1px solid var(--line)}
+  .course .top{display:contents}
+  .course .ic{grid-row:1 / span 5;width:44px;height:44px;border-radius:12px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center}
+  .course .ic svg{width:22px;height:22px}
+  .course > *:not(.top){grid-column:2}
+  .course h3{grid-column:2;font-family:Fraunces,serif;font-weight:600;font-size:1.15rem;line-height:1.3;color:var(--ink)}
+  .course .deg{font-size:.93rem;color:#34404b;line-height:1.55}
+  .course .deg li{list-style:none;padding-left:14px;position:relative}
+  .course .deg li::before{content:"";position:absolute;left:0;top:.62em;width:5px;height:5px;border-radius:50%;background:var(--gold)}
+  .course .school{font-size:.88rem;color:var(--muted);font-style:italic}
+  .course .info{font-size:.85rem;color:var(--muted)}
+  .years{display:flex;flex-wrap:wrap;gap:6px;padding-top:4px}
+  .years span{font-size:.76rem;font-weight:600;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:3px 10px}
+  .years span.now{background:var(--gold);color:#fff}
+  @media(max-width:640px){.course{grid-template-columns:1fr}.course .ic{grid-row:auto}.course > *:not(.top),.course h3{grid-column:1}}
+
+  /* SEMINARIOS Y TFG (lista agrupada por año, como en Publicaciones) */
+  .yl{list-style:none;border-bottom:1px solid var(--line)}
+  .yl li{display:grid;grid-template-columns:96px 1fr;gap:8px;padding:12px 0;color:#34404b}
+  .yl li.newyear{border-top:1px solid var(--line);padding-top:24px}
+  .yl li.lastofyear{padding-bottom:24px}
+  .yl li.sameyear .year{visibility:hidden}
+  .yl .year{font-family:Fraunces,serif;font-weight:600;color:var(--gold);font-size:1.05rem}
+  .yl .title{display:block;font-family:Fraunces,serif;font-weight:600;font-size:1.08rem;color:var(--ink);line-height:1.35;margin-bottom:4px}
+  .yl a.title:hover{color:var(--accent);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+  .yl .who{display:block;font-size:.93rem}
+  .yl .where{display:block;font-size:.88rem;color:var(--muted);font-style:italic}
+  @media(max-width:640px){
+    .yl li{grid-template-columns:1fr;gap:4px}
+    .yl li.sameyear .year{display:none}
+  }
+  /* INNOVACIÓN */
+  .yl .authors{display:block;font-size:.9rem;margin-bottom:2px}
+  .yl .authors b{color:var(--ink)}
+  .yl a.title:hover{color:var(--accent);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+  .course .sum{font-size:.95rem;color:#34404b}
+  .course .info b{font-weight:600;color:#34404b}
+  .course .plink{font-size:.85rem;font-weight:600;color:var(--accent)}
+  .course .plink:hover{text-decoration:underline;text-underline-offset:3px}
+  .doc-head p a{color:var(--accent);border-bottom:1px solid currentColor}
+</style>
+</head>
+<body>
+
+<nav><div class="nav-in">
+  <a class="brand" href="index.html">H. Liz López</a>
+  <div class="nav-right">
+    <div class="links">
+      <a href="index.html"><span class="es">Inicio</span><span class="en">Home</span></a>
+      <a href="publicaciones.html"><span class="es">Publicaciones</span><span class="en">Publications</span></a>
+      <a href="#">CV</a>
+      <a href="tesis.html"><span class="es">Tesis</span><span class="en">PhD Thesis</span></a>
+      <a href="docencia.html"><span class="es">Docencia</span><span class="en">Teaching</span></a>
+      <a class="on" href="innovacion.html"><span class="es">Innovación docente</span><span class="en">Teaching innovation</span></a>
+    </div>
+    <div class="lang" role="group" aria-label="Idioma / Language">
+      <button type="button" data-set="es" class="on">ES</button>
+      <button type="button" data-set="en">EN</button>
+    </div>
+  </div>
+</div></nav>
+
+<header class="doc-head">
+  <div class="eyebrow"><span class="es">Docencia</span><span class="en">Teaching</span></div>
+  <h1><span class="es">Innovación docente</span><span class="en">Teaching innovation</span></h1>
+  <p><span class="es">Miembro del Grupo de Innovación Educativa <a href="https://educar.etsisi.upm.es/miembros/persona/?m=helena-liz-lopez" target="_blank" rel="noopener">EDUCAR</a> de la E.T.S. de Ingeniería de Sistemas Informáticos (UPM). Trabajo en gamificación, aprendizaje basado en proyectos y retos, aprendizaje-servicio y uso ético de la inteligencia artificial en el aula.</span><span class="en">Member of the <a href="https://educar.etsisi.upm.es/miembros/persona/?m=helena-liz-lopez" target="_blank" rel="noopener">EDUCAR</a> Educational Innovation Group at the School of Computer Systems Engineering (UPM). My work covers gamification, project- and challenge-based learning, service-learning and the ethical use of artificial intelligence in the classroom.</span></p>
+  <div class="doc-counts">
+    <a href="#proyectos"><b>3</b><span><span class="es">Proyectos</span><span class="en">Projects</span></span></a>
+    <a href="#publicaciones"><b>7</b><span><span class="es">Publicaciones</span><span class="en">Publications</span></span></a>
+    <a href="#ponencias"><b>12</b><span><span class="es">Ponencias y pósteres</span><span class="en">Talks and posters</span></span></a>
+    <a href="#recursos"><b>3</b><span><span class="es">Recursos</span><span class="en">Resources</span></span></a>
+  </div>
+</header>
+
+<!-- PROYECTOS -->
+<section class="doc" id="proyectos">
+  <h2><span class="es">Proyectos de innovación educativa</span><span class="en">Educational innovation projects</span></h2>
+  <ul class="courses">
+    <li class="course">
+      <div class="top"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 3 8l9 5 9-5-9-5z"/><path d="M7 10.5V16c0 1.5 2.2 3 5 3s5-1.5 5-3v-5.5"/><circle cx="19" cy="17" r="2"/><path d="M19 13v2"/></svg></span>
+        <h3>IntegraDA: Integrando Aprendizaje-Servicio y Datos Abiertos</h3></div>
+      <div class="sum"><span class="es">Une el aprendizaje-servicio con los datos abiertos para que el alumnado trabaje sobre necesidades reales del entorno.</span><span class="en">Combines service-learning with open data so that students work on real needs of their community.</span></div>
+      <div class="info"><span class="es">Ene – oct 2026 · Proyectos de Aprendizaje-Servicio UPM 2025-2026 · Participante</span><span class="en">Jan – Oct 2026 · UPM Service-Learning projects 2025-2026 · Team member</span></div>
+      <a class="plink" href="https://educar.etsisi.upm.es/proyectos/integrada/" target="_blank" rel="noopener"><span class="es">Ver proyecto →</span><span class="en">View project →</span></a>
+    </li>
+    <li class="course">
+      <div class="top"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3z"/><path d="M9.5 20h5"/><path d="M10.5 16v4M13.5 16v4"/></svg></span>
+        <h3>REALIA: Responsabilidad y Ética en el Aprendizaje con Inteligencia Artificial</h3></div>
+      <div class="sum"><span class="es">Uso ético y crítico de la IA generativa mediante retos en grupo en asignaturas de grado y máster.</span><span class="en">Ethical and critical use of generative AI through group challenges in undergraduate and master's courses.</span></div>
+      <div class="info"><span class="es">Ene – oct 2026 · Proyectos de Innovación Educativa UPM 2025-2026 · Participante</span><span class="en">Jan – Oct 2026 · UPM Educational Innovation projects 2025-2026 · Team member</span></div>
+      <a class="plink" href="https://educar.etsisi.upm.es/proyectos/realia/" target="_blank" rel="noopener"><span class="es">Ver proyecto →</span><span class="en">View project →</span></a>
+    </li>
+    <li class="course">
+      <div class="top"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m8 8-4 4 4 4"/><path d="m16 8 4 4-4 4"/><path d="m13.5 5-3 14"/></svg></span>
+        <h3>StepUp Code</h3></div>
+      <div class="sum"><span class="es">Herramienta web de autoevaluación por niveles para seguir el aprendizaje en asignaturas de programación.</span><span class="en">Level-based web self-assessment tool to track learning in programming courses.</span></div>
+      <div class="info"><span class="es">Feb – oct 2025 · Proyectos de Innovación Educativa UPM 2024-2025 · Participante</span><span class="en">Feb – Oct 2025 · UPM Educational Innovation projects 2024-2025 · Team member</span></div>
+      <a class="plink" href="https://educar.etsisi.upm.es/proyectos/stepup-code/" target="_blank" rel="noopener"><span class="es">Ver proyecto →</span><span class="en">View project →</span></a>
+    </li>
+  </ul>
+</section>
+
+<!-- PUBLICACIONES -->
+<section class="doc" id="publicaciones">
+  <h2><span class="es">Publicaciones</span><span class="en">Publications</span></h2>
+  <ol class="yl">
+    <li><span class="year">2025</span><div>
+      <a class="title" href="https://egregius.es/catalogo/actas-del-iv-congreso-internacional-de-innovacion-docente-educacion-y-transferencia-del-conocimiento-ciineco-2025/" target="_blank" rel="noopener">Aprender diseñando: uso del aprendizaje por proyectos en la formación en interfaces de usuario</a>
+      <span class="authors"><b>Liz López, H.</b>, Huertas Tato, J., Pastor Galindo, J. y Panizo Lledot, Á.</span>
+      <span class="where">Actas del IV Congreso Internacional de Innovación Docente, Educación y Transferencia del Conocimiento (CIINECO 2025), pp. 962-976. Egregius</span>
+    </div></li>
+    <li><span class="year">2025</span><div>
+      <a class="title" href="https://egregius.es/catalogo/actas-del-iv-congreso-internacional-de-innovacion-docente-educacion-y-transferencia-del-conocimiento-ciineco-2025/" target="_blank" rel="noopener">Competir para aprender: estrategia gamificada en la docencia de Inteligencia Artificial</a>
+      <span class="authors">Panizo Lledot, Á., <b>Liz López, H.</b>, Huertas Tato, J. y Pastor Galindo, J.</span>
+      <span class="where">Actas del IV Congreso Internacional de Innovación Docente, Educación y Transferencia del Conocimiento (CIINECO 2025), pp. 802-813. Egregius</span>
+    </div></li>
+    <li><span class="year">2025</span><div>
+      <a class="title" href="https://egregius.es/catalogo/actas-del-iv-congreso-internacional-de-innovacion-docente-educacion-y-transferencia-del-conocimiento-ciineco-2025/" target="_blank" rel="noopener">Hacia una docencia más personalizada: diseño semiautomatizado de proyectos prácticos individualizados mediante inteligencia artificial generativa</a>
+      <span class="authors">Pastor Galindo, J., Panizo Lledot, Á., <b>Liz López, H.</b> y Huertas Tato, J.</span>
+      <span class="where">Actas del IV Congreso Internacional de Innovación Docente, Educación y Transferencia del Conocimiento (CIINECO 2025), pp. 787-801. Egregius</span>
+    </div></li>
+    <li><span class="year">2023</span><div>
+      <a class="title" href="https://www.dykinson.com/libros/construyendo-la-educacion-del-futuro-en-areas-de-ingenieria-economia-y-stem-9788411701501/" target="_blank" rel="noopener">Gamificación, nuevas vías para mejorar la motivación</a>
+      <span class="authors"><b>Liz López, H.</b>, Santamaría Valenzuela, M. I., Anguera de Sojo Hernández, Á. y Panizo Lledot, Á.</span>
+      <span class="where">Construyendo la educación del futuro en áreas de ingeniería, economía y STEM, pp. 177-194. Dykinson</span>
+    </div></li>
+    <li><span class="year">2023</span><div>
+      <a class="title" href="https://www.dykinson.com/libros/construyendo-la-educacion-del-futuro-en-areas-de-ingenieria-economia-y-stem-9788411701501/" target="_blank" rel="noopener">El proceso de verificación y validación como forma de comprensión de programas</a>
+      <span class="authors">Santamaría Valenzuela, M. I., <b>Liz López, H.</b>, Panizo Lledot, Á. y Huertas-Tato, J.</span>
+      <span class="where">Construyendo la educación del futuro en áreas de ingeniería, economía y STEM, pp. 266-282. Dykinson</span>
+    </div></li>
+    <li><span class="year">2023</span><div>
+      <a class="title" href="https://www.dykinson.com/libros/construyendo-la-educacion-del-futuro-en-areas-de-ingenieria-economia-y-stem-9788411701501/" target="_blank" rel="noopener">El uso de la herramienta de debate para el desarrollo de la competencia transversal de razonamiento crítico</a>
+      <span class="authors">Anguera de Sojo Hernández, Á., D'Antonio Maceiras, S., <b>Liz López, H.</b> y Panizo Lledot, Á.</span>
+      <span class="where">Construyendo la educación del futuro en áreas de ingeniería, economía y STEM, pp. 336-351. Dykinson</span>
+    </div></li>
+    <li><span class="year">2022</span><div>
+      <a class="title" href="https://www.dykinson.com/libros/nuevos-enfoques-en-innovacion-educativa-y-transferencia-de-conocimiento-aplicacion-en-ingenierias-y-ensenanza-stem-9788411224901/" target="_blank" rel="noopener">El aprendizaje servicio en las enseñanzas técnicas: experiencias de éxito</a>
+      <span class="authors">Anguera de Sojo Hernández, Á., <b>Liz López, H.</b>, Torregrosa López, F. J. y Villar Rodríguez, G.</span>
+      <span class="where">Nuevos enfoques en innovación educativa y transferencia de conocimiento: aplicación en ingenierías y enseñanza STEM, pp. 170-192. Dykinson</span>
+    </div></li>
+  </ol>
+</section>
+
+<!-- PONENCIAS -->
+<section class="doc" id="ponencias">
+  <h2><span class="es">Ponencias y pósteres</span><span class="en">Talks and posters</span></h2>
+  <ol class="yl">
+    <li><span class="year">2026</span><div>
+      <a class="title" href="https://observatorioapscanarias.ulpgc.es/wp-content/uploads/2026/10/Fichas-todos-las-comunicaciones-y-posters.pdf" target="_blank" rel="noopener">Proyecto Integra-DA: Integración de ApS y Datos Abiertos</a>
+      <span class="authors">Alarcón, P. P., Anguera de Sojo, Á., <b>Liz López, H.</b>, Crespo, E. y Tardío, R.</span>
+      <span class="where">I Jornadas ApS Universitario de Canarias</span>
+    </div></li>
+    <li><span class="year">2026</span><div>
+      <a class="title" href="https://observatorioapscanarias.ulpgc.es/wp-content/uploads/2026/10/Fichas-todos-las-comunicaciones-y-posters.pdf" target="_blank" rel="noopener">ABP como punto de partida hacia el ApS: datos abiertos en la enseñanza de SIG (póster)</a>
+      <span class="authors"><b>Liz López, H.</b>, Alarcón Cavero, P. P. y Anguera de Sojo Hernández, Á.</span>
+      <span class="where">I Jornadas ApS Universitario de Canarias</span>
+    </div></li>
+    <li><span class="year">2026</span><div>
+      <a class="title" href="https://eventos.upm.es/154657/detail/i-jornada-abierta-iagen-en-la-upm.html" target="_blank" rel="noopener">REALIA: Responsabilidad y Ética en el Aprendizaje con Inteligencia Artificial</a>
+      <span class="authors">Anguera de Sojo Hernández, Á., Panizo Lledot, Á., Barreiro Morante, A., D'Antonio Maceiras, S., <b>Liz López, H.</b> y Santamaría Valenzuela, M. I.</span>
+      <span class="where">I Jornada Abierta de IAGen en la UPM</span>
+    </div></li>
+    <li><span class="year">2026</span><div>
+      <a class="title" href="https://ciineco.org/ponencia/aprendizaje-basado-en-proyectos-con-datos-abiertos-en-la-ensenanza-de-sistemas-de-informacion-geografica/" target="_blank" rel="noopener">Aprendizaje basado en proyectos con datos abiertos en la enseñanza de Sistemas de Información Geográfica</a>
+      <span class="authors"><b>Liz López, H.</b>, Santamaría Valenzuela, M. I., Girón Jiménez, A. y Barreiro Morante, A.</span>
+      <span class="where">V Congreso Internacional de Innovación Docente, Educación y Transferencia del Conocimiento (CIINECO 2026)</span>
+    </div></li>
+    <li><span class="year">2026</span><div>
+      <a class="title" href="https://ciineco.org/ponencia/integrando-aprendizaje-servicio-y-datos-abiertos-en-el-tfg-un-modelo-docente-con-impacto-social/" target="_blank" rel="noopener">Integrando Aprendizaje-Servicio y Datos Abiertos en el TFG: un modelo docente con impacto social</a>
+      <span class="authors">Alarcón Cavero, P. P., Anguera de Sojo Hernández, Á., <b>Liz López, H.</b> y Girón Jiménez, A.</span>
+      <span class="where">V Congreso Internacional de Innovación Docente, Educación y Transferencia del Conocimiento (CIINECO 2026)</span>
+    </div></li>
+    <li><span class="year">2025</span><div>
+      <a class="title" href="https://2025.ciineco.org/ponencia/aprender-disenando-uso-del-aprendizaje-por-proyectos-en-la-formacion-en-interfaces-de-usuario/" target="_blank" rel="noopener">Aprender diseñando: uso del aprendizaje por proyectos en la formación en interfaces de usuario</a>
+      <span class="authors"><b>Liz López, H.</b>, Huertas Tato, J., Pastor Galindo, J. y Panizo Lledot, Á.</span>
+      <span class="where">IV Congreso Internacional de Innovación Docente, Educación y Transferencia del Conocimiento (CIINECO 2025)</span>
+    </div></li>
+    <li><span class="year">2025</span><div>
+      <a class="title" href="https://2025.ciineco.org/ponencia/competir-para-aprender-estrategia-gamificada-en-la-docencia-de-inteligencia-artificial/" target="_blank" rel="noopener">Competir para aprender: estrategia gamificada en la docencia de Inteligencia Artificial</a>
+      <span class="authors">Panizo Lledot, Á., <b>Liz López, H.</b>, Huertas Tato, J. y Pastor Galindo, J.</span>
+      <span class="where">IV Congreso Internacional de Innovación Docente, Educación y Transferencia del Conocimiento (CIINECO 2025)</span>
+    </div></li>
+    <li><span class="year">2025</span><div>
+      <a class="title" href="https://2025.ciineco.org/ponencia/hacia-una-docencia-mas-personalizada-diseno-semiautomatizado-de-proyectos-practicos-individualizados-mediante-inteligencia-artificial-generativa/" target="_blank" rel="noopener">Hacia una docencia más personalizada: diseño semiautomatizado de proyectos prácticos individualizados mediante inteligencia artificial generativa</a>
+      <span class="authors">Pastor Galindo, J., Panizo Lledot, Á., <b>Liz López, H.</b> y Huertas Tato, J.</span>
+      <span class="where">IV Congreso Internacional de Innovación Docente, Educación y Transferencia del Conocimiento (CIINECO 2025)</span>
+    </div></li>
+    <li><span class="year">2023</span><div>
+      <a class="title" href="https://2023.ciineco.org/ponencia/gamificacion-nuevas-vias-para-mejorar-la-motivacion/" target="_blank" rel="noopener">Gamificación: nuevas vías para mejorar la motivación</a>
+      <span class="authors"><b>Liz López, H.</b>, Santamaría Valenzuela, M. I., Anguera de Sojo Hernández, Á. y Panizo Lledot, Á.</span>
+      <span class="where">II Congreso Internacional de Innovación Docente, Educación y Transferencia del Conocimiento (CIINECO 2023)</span>
+    </div></li>
+    <li><span class="year">2023</span><div>
+      <a class="title" href="https://2023.ciineco.org/ponencia/el-proceso-de-verificacion-y-validacion-como-forma-de-comprension-de-programas/" target="_blank" rel="noopener">El proceso de verificación y validación como forma de comprensión de programas</a>
+      <span class="authors">Santamaría Valenzuela, M. I., <b>Liz López, H.</b>, Panizo Lledot, Á. y Huertas-Tato, J.</span>
+      <span class="where">II Congreso Internacional de Innovación Docente, Educación y Transferencia del Conocimiento (CIINECO 2023)</span>
+    </div></li>
+    <li><span class="year">2023</span><div>
+      <a class="title" href="https://2023.ciineco.org/ponencia/el-uso-de-la-herramienta-de-debate-para-el-desarrollo-de-la-competencia-transversal-de-razonamiento-critico/" target="_blank" rel="noopener">El uso de la herramienta de debate para el desarrollo de la competencia transversal de razonamiento crítico</a>
+      <span class="authors">Anguera de Sojo Hernández, Á., D'Antonio Maceiras, S., <b>Liz López, H.</b> y Panizo Lledot, Á.</span>
+      <span class="where">II Congreso Internacional de Innovación Docente, Educación y Transferencia del Conocimiento (CIINECO 2023)</span>
+    </div></li>
+    <li><span class="year">2022</span><div>
+      <a class="title" href="https://2022.ciineco.org/ponencia/el-aprendizaje-servicio-en-las-ensenanzas-tecnicas-experiencias-de-exito/" target="_blank" rel="noopener">El aprendizaje servicio en las enseñanzas técnicas. Experiencias de éxito</a>
+      <span class="authors">Anguera de Sojo Hernández, Á., <b>Liz López, H.</b>, Villar-Rodríguez, G. y Torregrosa López, F. J.</span>
+      <span class="where">I Congreso Internacional de Innovación Docente, Educación y Transferencia del Conocimiento (CIINECO 2022)</span>
+    </div></li>
+  </ol>
+</section>
+
+<!-- RECURSOS -->
+<section class="doc" id="recursos">
+  <h2><span class="es">Recursos y materiales</span><span class="en">Resources and materials</span></h2>
+  <ol class="yl">
+    <li><span class="year">2025</span><div>
+      <a class="title" href="https://github.com/misantamaria/StepUp" target="_blank" rel="noopener">StepUP Code: aplicación web de código abierto para pruebas tipo test en asignaturas de programación</a>
+      <span class="authors">Doñoro Álvarez, D. G., Santamaría Valenzuela, M. I., D'Antonio Maceiras, S., <b>Liz, H.</b> y Anguera de Sojo Hernández, A. M.</span>
+      <span class="where">Aplicación · Código en GitHub (licencia MIT)</span>
+    </div></li>
+    <li><span class="year">2025</span><div>
+      <a class="title" href="https://doi.org/10.5281/zenodo.17598789" target="_blank" rel="noopener">Documentación y manual de uso de StepUP Code</a>
+      <span class="authors">Santamaría Valenzuela, M. I., D'Antonio Maceiras, S., Doñoro Álvarez, D. G., <b>Liz, H.</b> y Anguera de Sojo Hernández, A. M.</span>
+      <span class="where">Informe · Zenodo</span>
+    </div></li>
+    <li><span class="year">2025</span><div>
+      <a class="title" href="https://doi.org/10.5281/zenodo.17747287" target="_blank" rel="noopener">Informe de evaluación de la aplicación StepUP Code</a>
+      <span class="authors">Santamaría Valenzuela, M. I., D'Antonio Maceiras, S., Doñoro Álvarez, D. G., <b>Liz, H.</b> y Anguera de Sojo Hernández, A. M.</span>
+      <span class="where">Informe · Zenodo</span>
+    </div></li>
+  </ol>
+</section>
+
+<footer>© 2026 Helena Liz López · <span class="es">Hecho con GitHub Pages</span><span class="en">Built with GitHub Pages</span></footer>
+
+<script>
+  (function () {
+    var root = document.documentElement;
+    var buttons = document.querySelectorAll('.lang button');
+    function setLang(l) {
+      root.setAttribute('data-lang', l);
+      root.lang = l;
+      buttons.forEach(function (b) { b.classList.toggle('on', b.dataset.set === l); });
+      try { localStorage.setItem('lang', l); } catch (e) {}
+    }
+    var saved = null;
+    try { saved = localStorage.getItem('lang'); } catch (e) {}
+    setLang(saved || ((navigator.language || 'es').indexOf('es') === 0 ? 'es' : 'en'));
+    buttons.forEach(function (b) { b.addEventListener('click', function () { setLang(b.dataset.set); }); });
+  })();
+</script>
+
+<script>
+  /* Agrupa por año: el año aparece solo una vez y la línea separa años */
+  document.querySelectorAll('.yl').forEach(function (ol) {
+    var items = ol.querySelectorAll('li');
+    items.forEach(function (li, i) {
+      var y = li.querySelector('.year').textContent;
+      var prev = items[i - 1], next = items[i + 1];
+      li.classList.add(!prev || prev.querySelector('.year').textContent !== y ? 'newyear' : 'sameyear');
+      if (!next || next.querySelector('.year').textContent !== y) li.classList.add('lastofyear');
+    });
+  });
+</script>
+</body>
+</html>
