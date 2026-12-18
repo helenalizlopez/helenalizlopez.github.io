@@ -103,3 +103,16 @@ body.home .nav-in,body.home .hero,body.home section{max-width:1280px}
 .mc-title{font-family:Fraunces,serif;font-weight:600;font-size:1.02rem;line-height:1.35;color:var(--ink)}
 .mc-go{margin-top:auto;font-size:.85rem;font-weight:600;color:var(--accent)}
 @media(max-width:860px){.media-grid{grid-template-columns:1fr}}
+
+/* ---------- MENÚ «MÁS» ---------- */
+.links{align-items:center}
+.more{position:relative}
+.more-toggle{display:inline-flex;align-items:center;gap:4px;background:none;border:0;padding:0;font:inherit;color:var(--muted);cursor:pointer}
+.more-toggle svg{transition:transform .2s}
+.more-toggle:hover,.more-toggle.on,.more.open .more-toggle{color:var(--accent)}
+.more.open .more-toggle svg{transform:rotate(180deg)}
+.more-menu{position:absolute;right:-12px;top:calc(100% + 14px);min-width:170px;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 16px 34px -18px rgba(31,41,51,.35);padding:8px;display:flex;flex-direction:column;opacity:0;visibility:hidden;transform:translateY(-4px);transition:opacity .15s,transform .15s,visibility .15s}
+.more-menu::before{content:"";position:absolute;left:0;right:0;top:-16px;height:16px}
+.more:hover .more-menu,.more.open .more-menu,.more:focus-within .more-menu{opacity:1;visibility:visible;transform:none}
+.more-menu a{padding:8px 12px;border-radius:8px;white-space:nowrap}
+.more-menu a:hover{background:var(--accent-soft)}

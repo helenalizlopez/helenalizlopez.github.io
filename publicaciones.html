@@ -97,11 +97,16 @@
   <div class="nav-right">
     <div class="links">
       <a href="index.html"><span class="es">Inicio</span><span class="en">Home</span></a>
-      <a class="on" href="publicaciones.html"><span class="es">Publicaciones</span><span class="en">Publications</span></a>
-      <a href="tesis.html"><span class="es">Tesis</span><span class="en">PhD Thesis</span></a>
-      <a href="docencia.html"><span class="es">Docencia</span><span class="en">Teaching</span></a>
-      <a href="innovacion.html"><span class="es">Innovación docente</span><span class="en">Teaching innovation</span></a>
       <a href="divulgacion.html"><span class="es">Divulgación</span><span class="en">Outreach</span></a>
+      <a class="on" href="publicaciones.html"><span class="es">Publicaciones</span><span class="en">Publications</span></a>
+      <a href="innovacion.html"><span class="es">Innovación docente</span><span class="en">Teaching innovation</span></a>
+      <div class="more">
+        <button type="button" class="more-toggle" aria-haspopup="true" aria-expanded="false"><span class="es">Más</span><span class="en">More</span> <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="more-menu">
+          <a href="docencia.html"><span class="es">Docencia</span><span class="en">Teaching</span></a>
+          <a href="tesis.html"><span class="es">Tesis</span><span class="en">PhD Thesis</span></a>
+        </div>
+      </div>
     </div>
     <div class="lang" role="group" aria-label="Idioma / Language">
       <button type="button" data-set="es" class="on">ES</button>
@@ -568,6 +573,14 @@
       })
       .catch(function () { /* si OpenAlex no responde, la sección se queda oculta */ });
   })();
+</script>
+<script>
+  /* Menú «Más»: se abre al pasar el ratón o al pulsar (móvil/teclado) */
+  document.querySelectorAll('.more').forEach(function (m) {
+    var b = m.querySelector('.more-toggle');
+    b.addEventListener('click', function (e) { e.stopPropagation(); var o = m.classList.toggle('open'); b.setAttribute('aria-expanded', o); });
+    document.addEventListener('click', function () { m.classList.remove('open'); b.setAttribute('aria-expanded', false); });
+  });
 </script>
 </body>
 </html>
